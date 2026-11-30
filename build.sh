@@ -16,7 +16,8 @@ echo -e "Prepare Jakarta EE Specifications Preview...\n"
 
 echo -e "Step 1: Fetch a current copy of jakarta.ee\n"
 rm -rf website
-git clone https://github.com/jakartaee/jakarta.ee.git website
+# --depth 1 fetches only the latest commit, skipping full git history to reduce clone time and disk usage
+git clone --depth 1 https://github.com/jakartaee/jakarta.ee.git website
 cd website && yarn install && yarn run production && cd ../
 
 echo -e "Step 2: Reset specifications content\n"
