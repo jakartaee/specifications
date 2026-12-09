@@ -531,8 +531,8 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div class="details">
 <span id="author" class="author">Contributors to Jakarta RESTful Web Services (https://github.com/jakartaee/rest/graphs/contributors)</span><br/>
 <span id="email" class="email"><a href="mailto:jaxrs-dev@eclipse.org">jaxrs-dev@eclipse.org</a></span><br/>
-<span id="revnumber"> 5.0.0-M1,</span>
-<span id="revdate">October 20, 2026</span>
+<span id="revnumber"> 5.0.0-M2,</span>
+<span id="revdate">December 09, 2026</span>
 <br/><span id="revremark"></span>
 </div>
 <div id="toc" class="toc2">
@@ -710,6 +710,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <ul class="sectlevel3">
 <li><a href="#async_response">8.2.1. AsyncResponse</a></li>
 <li><a href="#completionstage">8.2.2. CompletionStage</a></li>
+<li><a href="#async_cdi_contexts">8.2.3. CDI Contexts</a></li>
 </ul>
 </li>
 <li><a href="#async_ejbs">8.3. EJB Resource Classes</a></li>
@@ -800,11 +801,11 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div class="content">
 <pre>Specification: Jakarta RESTful Web Services
 
-Version: 5.0.0-M1
+Version: 5.0.0-M2
 
 Status: Final Release
 
-Release: October 20, 2026</pre>
+Release: December 09, 2026</pre>
 </div>
 </div>
 </div>
@@ -951,9 +952,11 @@ specification, please send comments to:</p>
 <h4 id="context-injection"><a class="anchor" href="#context-injection"></a>1.1.1. Support for @Context Injection</h4>
 <div class="paragraph">
 <p>As part of an effort to better align with <a href="https://jakarta.ee/specifications/cdi/">Jakarta CDI</a>,
-future versions of this API will no longer support <code>@Context</code> injection and related types such as
-<code>ContextResolver</code>. As much as possible, all injection tasks will be delegated to
-Jakarta CDI for a better integration into the <a href="https://jakarta.ee/">Jakarta EE</a> ecosystem.</p>
+as much as possible, all injection tasks are delegated to Jakarta CDI for a better integration
+into the <a href="https://jakarta.ee/">Jakarta EE</a> ecosystem. In CDI environments, <code>@Context</code> is a CDI
+qualifier that is combined with <code>@Inject</code>, see <a href="#context-qualifier">The @Context Qualifier</a>. In environments without
+CDI, <code>@Context</code> continues to identify injection targets. Future versions of this API will no
+longer support related types such as <code>ContextResolver</code>.</p>
 </div>
 </div>
 </div>
@@ -1671,7 +1674,8 @@ via CDI producers as specified in <a href="#cdi-producers">Required CDI Producer
 <div class="paragraph">
 <p>In non-CDI environments, or for resources not managed by CDI, a public
 constructor MAY include parameters annotated with one of the following:
-<code>@HeaderParam</code>, <code>@CookieParam</code>, <code>@MatrixParam</code>, <code>@QueryParam</code> or <code>@PathParam</code>.
+<code>@Context</code>, <code>@HeaderParam</code>, <code>@CookieParam</code>, <code>@MatrixParam</code>, <code>@QueryParam</code> or
+<code>@PathParam</code>.
 However, depending on the resource class lifecycle and concurrency, per-request
 information may not make sense in a constructor.</p>
 </div>
@@ -1682,9 +1686,8 @@ information may not make sense in a constructor.</p>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The use of <code>@Context</code> in constructors is deprecated. Applications should
-use CDI constructor injection in CDI-enabled environments, or use field/property
-injection in non-CDI environments.
+In CDI-enabled environments, parameters of an <code>@Inject</code> constructor MAY be
+qualified with <code>@Context</code>, see <a href="#context-qualifier">The @Context Qualifier</a>.
 </td>
 </tr>
 </table>
@@ -1747,9 +1750,14 @@ extraction annotations listed below apply in both CDI and non-CDI environments.
 <dt class="hdlist1"><code>@Inject</code></dt>
 <dd>
 <p>Injects an instance of a supported resource, see chapters <a href="#context">Context</a>
-and <a href="#environment">Environment</a> for more details. In non-CDI environments, the
-deprecated <code>@Context</code> annotation may be used instead; see
-<a href="#additional_reqs">Additional Requirements for Non-CDI Environments</a> for additional requirements.</p>
+and <a href="#environment">Environment</a> for more details.</p>
+</dd>
+<dt class="hdlist1"><code>@Context</code></dt>
+<dd>
+<p>Identifies the injection of a context type, see chapter <a href="#context">Context</a>. In
+CDI environments, <code>@Context</code> is a CDI qualifier combined with <code>@Inject</code>,
+see <a href="#context-qualifier">The @Context Qualifier</a>. In non-CDI environments, <code>@Context</code> is used
+without <code>@Inject</code>; see <a href="#additional_reqs">Additional Requirements for Non-CDI Environments</a> for additional requirements.</p>
 </dd>
 </dl>
 </div>
@@ -1886,8 +1894,8 @@ and a Java type is the responsibility of an entity provider, see
 <div class="paragraph">
 <p>The entity parameter is identified as a parameter that is NOT annotated with <code>@FormParam</code>
 or any of the annotations listed in <a href="#resource_field">Fields and Bean Properties</a>, is NOT a Jakarta REST context
-type (such as <code>UriInfo</code>, <code>HttpHeaders</code>, <code>Request</code>, etc.), and is NOT <code>AsyncResponse</code>
-or <code>SseEventSink</code>.</p>
+type (such as <code>UriInfo</code>, <code>HttpHeaders</code>, <code>Request</code>, etc.) or a Servlet-defined type, see
+<a href="#servlet_container">Servlet Container</a>, and is NOT <code>AsyncResponse</code> or <code>SseEventSink</code>.</p>
 </div>
 <div class="paragraph">
 <p>Resource methods MUST have at most one entity parameter.</p>
@@ -3234,6 +3242,13 @@ discover provider classes via mechanisms such as class scanning. A
 JAX-RS implementation that supports automatic discovery of classes MUST
 process only those classes that are annotated with <code>@Provider</code>.</p>
 </div>
+<div class="paragraph">
+<p>Providers discovered through <code>@Provider</code> are registered with the server runtime
+of the application. Whether they are also applied to clients created in the
+application is implementation-specific. Portable applications register client
+providers explicitly, e.g. with <code>Configurable.register()</code> or in a <code>@Default</code>
+<code>ClientBuilder</code> bean, see <a href="#cdi-client">Client</a>.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="services"><a class="anchor" href="#services"></a>4.1.2. Services</h4>
@@ -3256,6 +3271,14 @@ MUST be determined as follows:</p>
 <p>additionally, register all providers discovered with <code>ServiceLoader.load(X.class, X.class.getClassLoader())</code></p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>In environments that support CDI, the instances loaded this way are not
+CDI-managed, even if their class is a CDI bean, see <a href="#cdi-application-methods">CDI Bean Discovery and Application Methods</a>.
+If a class is loaded this way and is also discovered as a provider, e.g. because
+it is annotated with <code>@Provider</code>, implementations MUST register the loaded
+instance and MUST NOT also register the class. Applications SHOULD NOT annotate
+classes they make available for service loading with <code>@Provider</code>.</p>
 </div>
 <div class="paragraph">
 <p>Note that service loading allows libraries to be self-sufficient: it allows them
@@ -5011,14 +5034,18 @@ the so called <em>constrained</em> methods. Getter methods as defined by the
 Java Beans specification are not constrained methods, so they will not
 be validated by default. The special annotation <code>@ValidateOnExecution</code>
 defined in <a href="#bib16">[16]</a> can be used to selectively enable and disable
-validation. For example, you can enable validation on method <code>getEmail</code>
-shown above as follows:</p>
+validation. These rules apply to resource methods as well: a resource
+method whose signature obeys the rules for getters is not validated by
+default. For example, you can enable validation of the value returned
+by resource method <code>getEmail</code> as follows:</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@Path</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/</span><span class="delimiter">&quot;</span></span>)
 <span class="type">class</span> <span class="class">MyResourceClass</span> {
 
+    <span class="annotation">@GET</span>
+    <span class="annotation">@Path</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">email</span><span class="delimiter">&quot;</span></span>)
     <span class="annotation">@Email</span>
     <span class="annotation">@ValidateOnExecution</span>
     <span class="directive">public</span> <span class="predefined-type">String</span> getEmail() {
@@ -5031,17 +5058,16 @@ shown above as follows:</p>
 <div class="paragraph">
 <p>The default value for the <code>type</code> attribute of <code>@ValidateOnExecution</code> is
 <code>IMPLICIT</code> which, in the example above, results in method <code>getEmail</code>
-being validated. See <a href="#bib16">[16]</a> for more information on other uses
-of this annotation.</p>
+being validated. Validation of getter methods can also be enabled for
+an application with the <code>default-validated-executable-types</code> element of
+<code>META-INF/validation.xml</code>. See <a href="#bib16">[16]</a> for more information on other
+uses of this annotation.</p>
 </div>
 <div class="paragraph">
 <p>Note that if validation for getter methods is <em>enabled</em> and a resource
-method’s signature obeys the rules for getters, the resource method may
-be (unintentionally) invoked during validation. Conversely, if
-validation for getter methods is <em>disabled</em> and the <em>matching</em> resource
-method’s signature obeys the rules for getters, the JAX-RS runtime will
-still validate the method (i.e., the validation preference will be
-ignored) before invocation.</p>
+method&#8217;s signature obeys the rules for getters, the resource method may
+be (unintentionally) invoked when an implementation validates the
+properties of a resource class (see <a href="#validation_and_error_reporting">Validation and Error Reporting</a>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -5076,38 +5102,68 @@ values).</p>
 <p>The default resource class instance lifecycle is per-request in JAX-RS.
 Implementations MAY support other lifecycles; the same caveats related
 to the use of other JAX-RS annotations in resource classes apply to
-constraint annotations. For example, a constraint validation annotating
-a constructor parameter in a resource class whose lifecycle is singleton
-will only be executed once.</p>
+constraint annotations.</p>
 </div>
 <div class="paragraph">
-<p>JAX-RS implementations SHOULD use the following process to validate
-resource class instances after they have been instantiated:</p>
+<p>In a product that supports Bean Validation <a href="#bib16">[16]</a>, implementations
+MUST validate the following against their constraints:</p>
 </div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">Phase 1</dt>
-<dd>
-<p>Inject field values and initialize bean properties as described in
-Section <a href="#resource_field">Fields and Bean Properties</a>.</p>
-</dd>
-<dt class="hdlist1">Phase 2</dt>
-<dd>
-<p>Validate annotations on fields, property getters (if enabled) and the
-resource class. The order in which these validations are executed is
-implementation dependent.</p>
-</dd>
-<dt class="hdlist1">Phase 3</dt>
-<dd>
-<p>Validate annotations on parameters passed to the resource method
-matched.</p>
-</dd>
-<dt class="hdlist1">Phase 4</dt>
-<dd>
-<p>If no constraint violations found thus far, invoke resource method and
-validate returned value.</p>
-</dd>
-</dl>
+<div class="ulist">
+<ul>
+<li>
+<p>The value of a field of a resource class instance annotated with
+<code>@MatrixParam</code>, <code>@QueryParam</code>, <code>@PathParam</code>, <code>@CookieParam</code>,
+<code>@HeaderParam</code>, <code>@FormParam</code> or <code>@BeanParam</code> (see Section
+<a href="#resource_field">Fields and Bean Properties</a>), before the resource method is invoked. As defined
+by <a href="#bib16">[16]</a>, a value annotated with <code>@Valid</code>, such as a <code>@BeanParam</code>
+value, is validated as well.</p>
+</li>
+<li>
+<p>The value of a property of a resource class instance whose setter is
+annotated with one of these annotations, against the constraints
+declared on the property, before the resource method is invoked.</p>
+</li>
+<li>
+<p>The parameters of the matched resource method, including entity and
+<code>@BeanParam</code> parameters, before the method is invoked.</p>
+</li>
+<li>
+<p>The value returned by the resource method.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Whether the parameters and the returned value of a resource method are
+validated follows the rules of <a href="#bib16">[16]</a> for method validation, see
+<a href="#default_validation_mode">Default Validation Mode</a>.</p>
+</div>
+<div class="paragraph">
+<p>The fields and properties listed above MUST be validated for the
+resource class instances an implementation creates. Implementations
+MAY validate them for other instances, e.g. instances supplied by the
+application or returned from a sub-resource locator.</p>
+</div>
+<div class="paragraph">
+<p>If a constraint violation is found before the resource method is
+invoked, the resource method MUST NOT be invoked. Implementations are
+not required to report violations of injected values together with
+violations of the resource method parameters.</p>
+</div>
+<div class="paragraph">
+<p>Implementations MAY validate the constraints on other fields and on
+property getters of a resource class, and the constraints on the
+resource class itself, as these values are not derived from the
+request. Validating a property invokes its getter. If the resource
+instance is a CDI bean, the getter is invoked through the bean&#8217;s
+interceptors, which include method validation if the getter is
+validated (see <a href="#default_validation_mode">Default Validation Mode</a>).</p>
+</div>
+<div class="paragraph">
+<p><a href="#bib16">[16]</a> defines method and constructor validation of CDI beans. An
+implementation MAY skip validating a value that has already been
+validated against the same constraints for the same request, e.g. by
+that method validation, but MUST still validate every value this
+section requires.</p>
 </div>
 <div class="paragraph">
 <p>The exception model in <a href="#bib16">[16]</a> defines a base class
@@ -5318,6 +5374,22 @@ re-written using <code>CompletionStage</code> as follows:</p>
 <p>In this example, a <code>CompletableFuture</code> instance is created and returned
 in the resource method; the call to method <code>complete</code> on that instance
 is executed only after the long running operation terminates.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="async_cdi_contexts"><a class="anchor" href="#async_cdi_contexts"></a>8.2.3. CDI Contexts</h4>
+<div class="paragraph">
+<p>CDI contexts are bound to threads. Code that runs after asynchronous processing
+resumes, including providers invoked to complete the response, may run on a thread
+where the CDI request context is not active. Beans with <code>@RequestScoped</code>, or with any
+other normal scope except <code>@ApplicationScoped</code>, are not guaranteed to be usable in
+such code. Applications should obtain the values they need from such beans before
+handing processing to another thread. Implementations MAY provide stronger
+guarantees.</p>
+</div>
+<div class="paragraph">
+<p>The Jakarta REST context types are not subject to this limitation when used by code
+the implementation invokes; see <a href="#cdi-producers">Required CDI Producers</a>.</p>
 </div>
 </div>
 </div>
@@ -5658,6 +5730,15 @@ subclasses (server only). Except for <code>Configuration</code> and <code>Provid
 which are injectable in both client and server-side providers, all the
 other types are server-side only.</p>
 </div>
+<div class="paragraph">
+<p>In a provider, an injected <code>Configuration</code> or <code>Providers</code> resolves, on each
+invocation of a provider method, to that of the runtime invoking the provider:
+the <code>Client</code> for a client invocation, and the server runtime for a server
+request. A provider used by the server and by clients, or by several clients,
+therefore obtains the matching instance on each invocation. Outside a provider
+method invocation, e.g. in a constructor, only deployment-specific properties
+may be available, see <a href="#lifecycle_and_environment">Lifecycle and Environment</a>.</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -5667,17 +5748,17 @@ other types are server-side only.</p>
 <td class="content">
 <div class="paragraph">
 <p>In CDI-enabled environments, these context types MUST be made available
-for injection via CDI producers as specified in <a href="#cdi-producers">Required CDI Producers</a>. The
-use of <code>@Context</code> annotation is deprecated in favor of CDI injection using
-<code>@Inject</code> (for fields and constructors) or type-based injection (for
-resource method parameters). See <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a> for details on
-the CDI injection model for Jakarta REST.</p>
+for injection via CDI producers as specified in <a href="#cdi-producers">Required CDI Producers</a>. They are
+injected using <code>@Inject</code> (for fields, bean properties and constructors),
+optionally qualified with <code>@Context</code>, or by type alone (for resource method
+parameters). See <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a> for details on the CDI injection
+model for Jakarta REST, and <a href="#context-qualifier">The @Context Qualifier</a> for the <code>@Context</code> qualifier.</p>
 </div>
 <div class="paragraph">
 <p>For <code>Client</code> instances and <code>SeBootstrap</code>-based deployments, <code>@Inject</code> for
 <code>Configuration</code> and <code>Providers</code> MUST be supported when CDI is available.
-Where no CDI container is present, the deprecated <code>@Context</code> annotation
-remains fully supported for these types.</p>
+Where no CDI container is present, the <code>@Context</code> annotation is used to
+inject these types.</p>
 </div>
 </td>
 </tr>
@@ -5976,8 +6057,9 @@ enabled during the processing of a request:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>A client runtime configuration is injected in the filter shown above and
-its <code>isEnabled</code> method called to check if <code>MyFeature</code> is enabled.</p>
+<p>When the filter shown above is registered with a <code>Client</code>, the runtime
+configuration of that <code>Client</code> is injected, and its <code>isEnabled</code> method is called
+to check if <code>MyFeature</code> is enabled.</p>
 </div>
 </div>
 </div>
@@ -5996,36 +6078,56 @@ provider deployed in a variety of environments.</p>
 </div>
 <div class="sect2">
 <h3 id="servlet_container"><a class="anchor" href="#servlet_container"></a>11.1. Servlet Container</h3>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
 <div class="paragraph">
-<p>The use of <code>@Context</code> for injecting Servlet-defined types is deprecated.
-In environments that support CDI and Jakarta Servlet, applications should use
-CDI injection (<code>@Inject</code>) for Servlet-defined types as specified by the Jakarta
-Servlet and Jakarta EE Platform specifications. Consult those specifications for
-details on which Servlet types are available as CDI built-in beans.</p>
-</div>
-<div class="paragraph">
-<p>Implementations MUST NOT register a CDI bean for a Servlet-defined type if a
-bean satisfying that type is already available (for example, one provided by
-the Jakarta Servlet or Jakarta EE Platform CDI integration), to avoid ambiguous
-dependency resolution. Where no such bean is available, implementations MAY
-register their own CDI producer for these types as a fallback.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>The <code>@Context</code> annotation can be used to indicate a dependency on a
+<p>The <code>@Context</code> annotation can be used to indicate a dependency on a
 Servlet-defined resource. A Servlet-based implementation MUST support
 injection of the following Servlet-defined types: <code>ServletConfig</code>,
-<code>ServletContext</code>, <code>HttpServletRequest</code> and <code>HttpServletResponse</code>.</p>
+<code>ServletContext</code>, <code>HttpServletRequest</code> and <code>HttpServletResponse</code>. As
+resource method parameters, these types are identified by type alone,
+optionally qualified with <code>@Context</code>, and are never the entity parameter.</p>
+</div>
+<div class="paragraph">
+<p>In environments that support CDI:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Implementations MUST register <code>@Context</code>-qualified beans for these types.
+They resolve to the instances of the Jakarta REST application, e.g. the
+<code>ServletConfig</code> of the servlet that serves it.</p>
+</li>
+<li>
+<p>Implementations MUST NOT register a <code>@Default</code> bean for one of these types if
+a bean satisfying that type is already available, for example one provided by
+the Jakarta Servlet or Jakarta EE Platform CDI integration. Where no such bean
+is available, implementations MAY register one.</p>
+</li>
+<li>
+<p>Applications MUST NOT define a <code>@Context</code>-qualified bean for these types.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A bean of one of these types without the <code>@Context</code> qualifier is not
+necessarily related to the Jakarta REST application. For example, every servlet
+class in a bean archive is a bean of type <code>ServletConfig</code>. Applications SHOULD
+therefore use <code>@Inject @Context</code> for Servlet-defined types, see
+<a href="#context-qualifier">The @Context Qualifier</a>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@Path</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/items</span><span class="delimiter">&quot;</span></span>)
+<span class="directive">public</span> <span class="type">class</span> <span class="class">ItemResource</span> {
+    <span class="annotation">@Inject</span>
+    <span class="annotation">@Context</span>
+    ServletConfig servletConfig;
+
+    <span class="annotation">@GET</span>
+    <span class="directive">public</span> <span class="predefined-type">String</span> get(HttpServletRequest request) {
+        ...
+    }
+}</code></pre>
+</div>
 </div>
 <div class="paragraph">
 <p>An injected <code>HttpServletRequest</code> allows a resource method to stream the
@@ -6075,7 +6177,7 @@ a Servlet container whose version is prior to 3.</p>
 </div>
 <div class="paragraph">
 <p>As explained in <a href="#servlet_container">Servlet Container</a>, injection of
-Servlet-defined types is possible using the <code>@Inject</code> annotation.
+Servlet-defined types is possible using <code>@Inject @Context</code>.
 Additionally, web application’s <code>&lt;context-param&gt;</code> and servlet’s
 <code>&lt;init-param&gt;</code> can be used to define application properties passed to
 server-side features or injected into server-side JAX-RS components. See
@@ -6087,10 +6189,33 @@ Javadoc for <code>Application.getProperties</code> for more information.</p>
 <div class="paragraph">
 <p>In a product that supports CDI, implementations MUST support the use of
 CDI-style Beans as root resource classes, providers and <code>Application</code>
-subclasses. Providers and <code>Application</code> subclasses default to application
-scope (see <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>); it is RECOMMENDED that these classes
-remain application-scoped, since they are typically stateless, but
-applications MAY override the default with an explicit CDI scope.</p>
+subclasses. Providers default to application scope (see
+<a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>); it is RECOMMENDED that they remain
+application-scoped, since they are typically stateless.</p>
+</div>
+<div class="paragraph">
+<p>The portable scopes for a provider that is a CDI bean are <code>@ApplicationScoped</code>,
+<code>@Singleton</code> and <code>@Dependent</code>. A provider that does not declare a scope, directly
+or through a stereotype, is <code>@ApplicationScoped</code>. The implementation obtains a
+<code>@Dependent</code> provider from CDI once for each application, and once for each
+<code>Client</code>, that it applies the provider to. The implementation uses that instance
+for all requests of the application or client, and destroys it when the
+application is shut down or the client is closed. A <code>@Dependent</code> provider is
+therefore not shared between applications or clients, and suits generic provider
+classes, which CDI requires to be <code>@Dependent</code>. Other scopes, e.g.
+<code>@RequestScoped</code>, are provider lifecycles offered by the implementation, see
+<a href="#lifecycle_and_environment">Lifecycle and Environment</a>, and are not portable. Implementations MAY treat
+such a scope as a definition error. These
+requirements apply to providers whose instances the implementation obtains from
+CDI, not to instances returned by <code>Application.getSingletons()</code> or loaded with
+<code>java.util.ServiceLoader</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>Application</code> subclasses that are CDI beans MUST be <code>@ApplicationScoped</code> or
+<code>@Singleton</code>. An <code>Application</code> subclass that is a CDI bean and does not declare
+a scope is <code>@ApplicationScoped</code>. Implementations SHOULD treat any other declared
+scope as a definition error. See <a href="#context-qualifier">The @Context Qualifier</a> for the <code>Application</code>
+subclasses that are CDI beans.</p>
 </div>
 <div class="paragraph">
 <p>Implementations MUST support Jakarta CDI 5.0 or later. This version of CDI
@@ -6098,9 +6223,9 @@ is required for proper integration of Jakarta REST injection and CDI dependency
 injection as described in <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>.</p>
 </div>
 <div class="paragraph">
-<p>For example, assuming CDI is enabled via the inclusion of a <code>beans.xml</code>
-file, a CDI-style bean that can be defined as a JAX-RS resource as
-follows:</p>
+<p>For example, the following Jakarta REST resource is a CDI bean that uses CDI
+injection. Neither a <code>beans.xml</code> file nor a bean defining annotation is
+required, see <a href="#cdi-application-methods">CDI Bean Discovery and Application Methods</a>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -6130,43 +6255,69 @@ for details on the CDI injection model.</p>
 injection model applies that combines Jakarta REST parameter extraction with
 CDI dependency injection.</p>
 </div>
+<div class="paragraph">
+<p>In environments that support CDI, only injection performed by CDI is portable.
+Implementations MAY additionally perform injection as in environments that do
+not support CDI, e.g. for classes excluded from CDI bean management or instances
+supplied by the application, see <a href="#cdi-application-methods">CDI Bean Discovery and Application Methods</a>.</p>
+</div>
 <div class="sect5">
 <h6 id="bean-lifecycle"><a class="anchor" href="#bean-lifecycle"></a>Bean Lifecycle</h6>
 <div class="paragraph">
 <p>CDI manages the bean lifecycle, including bean instantiation and destruction.
-Jakarta REST defines the following CDI stereotype annotations that enable automatic
-CDI discovery:</p>
+Jakarta REST defines the following CDI stereotype annotations. Each is a bean
+defining annotation, which enables automatic CDI discovery:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>@ApplicationPath</code> - annotated with <code>@ApplicationScoped</code>, applied to <code>Application</code>
-subclasses to define the base URI for all resource URIs</p>
+<p><code>@ApplicationPath</code> - applied to <code>Application</code> subclasses to define the base URI
+for all resource URIs</p>
 </li>
 <li>
-<p><code>@Path</code> - annotated with <code>@RequestScoped</code>, applied to resource classes to define
-URI path templates</p>
+<p><code>@Path</code> - applied to resource classes to define URI path templates</p>
 </li>
 <li>
-<p><code>@Provider</code> - annotated with <code>@ApplicationScoped</code>, applied to provider classes
-(message body readers/writers, exception mappers, filters, interceptors, etc.)</p>
+<p><code>@Provider</code> - applied to provider classes (message body readers/writers,
+exception mappers, filters, interceptors, etc.)</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The defined scopes ensure proper lifecycle management: <code>@ApplicationPath</code> and
-<code>@Provider</code> annotated classes are application-scoped singletons, while <code>@Path</code>
-annotated resource classes are request-scoped and created per-request by default.
-Applications MAY override these default scopes by explicitly annotating classes
-with different CDI scope annotations.</p>
+<p>These stereotypes do not declare a default scope, so that they do not conflict with
+the scope rules for other kinds of beans that can be resource classes, providers or
+<code>Application</code> subclasses, such as session beans. Instead, an implementation MUST
+give a class that is a CDI bean and does not declare a scope, directly or through
+another stereotype, the following scope:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A resource class is <code>@RequestScoped</code>, and so is created per request.</p>
+</li>
+<li>
+<p>A provider or <code>Application</code> subclass is <code>@ApplicationScoped</code>.</p>
+</li>
+<li>
+<p>A resource class that is also an <code>Application</code> subclass or a provider, e.g. a
+class annotated with both <code>@ApplicationPath</code> and <code>@Path</code>, is <code>@ApplicationScoped</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Resource classes MAY override their default scope by explicitly declaring a
+different CDI scope. The scopes of providers and <code>Application</code> subclasses are
+restricted as described in <a href="#cdi">Context and Dependency Injection (CDI)</a>. These default scopes do not apply to
+session beans, see <a href="#ejbs">Enterprise Java Beans (EJBs)</a>.</p>
 </div>
 </div>
 <div class="sect5">
 <h6 id="field-injection"><a class="anchor" href="#field-injection"></a>Field Injection</h6>
 <div class="paragraph">
-<p>Fields in CDI-managed beans MUST use <code>@Inject</code> instead of the deprecated <code>@Context</code>
-annotation. This applies to both Jakarta REST context types and Jakarta REST parameter
-extraction:</p>
+<p>Fields in CDI-managed beans MUST use <code>@Inject</code>. This applies to both Jakarta REST
+context types and Jakarta REST parameter extraction. The <code>@Context</code> annotation is a
+CDI qualifier and MAY be combined with <code>@Inject</code> to require the instance managed by
+the Jakarta REST implementation, see <a href="#context-qualifier">The @Context Qualifier</a>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -6174,6 +6325,10 @@ extraction:</p>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">ItemResource</span> {
     <span class="annotation">@Inject</span>  <span class="comment">// Context type injection</span>
     UriInfo uriInfo;
+
+    <span class="annotation">@Inject</span>
+    <span class="annotation">@Context</span>  <span class="comment">// The ServletConfig of the Jakarta REST application</span>
+    ServletConfig servletConfig;
 
     <span class="annotation">@Inject</span>  <span class="comment">// CDI bean injection</span>
     ItemService service;
@@ -6195,10 +6350,18 @@ act as CDI qualifiers. Implementations MUST make these qualified injection point
 resolvable through CDI, extracting the value from the current request context at
 injection time, for any type a resource or provider declares—including
 application-defined converter types and generic collections. Implementations MAY
-satisfy this requirement using CDI producer methods, synthetic beans, or portable
-extensions, as appropriate to the declared type. Where a producer method is used, it
+satisfy this requirement using CDI producer methods, synthetic beans, build
+compatible extensions or portable extensions, as appropriate to the declared type. Where a producer method is used, it
 MUST be <code>@Dependent</code> scoped and MAY use the CDI <code>InjectionPoint</code> API to determine the
 parameter name from the qualifier annotation.</p>
+</div>
+<div class="paragraph">
+<p>A field or bean property annotated with <code>@Context</code> or a parameter extraction
+annotation, but not with <code>@Inject</code>, is not an injection point in a CDI-managed
+bean. For backward compatibility, implementations MAY inject it, e.g. by treating
+it as if it were annotated with <code>@Inject</code>. Portable applications MUST NOT rely on
+this and SHOULD add <code>@Inject</code>, e.g. <code>@Inject @Context</code> or
+<code>@Inject @QueryParam("q")</code>.</p>
 </div>
 </div>
 <div class="sect5">
@@ -6285,6 +6448,12 @@ if annotations are placed on a method. Both forms are valid; the
 parameter-level placement is the natural fit for CDI environments since CDI resolves
 qualifiers from injection points (parameters), not from the enclosing method.</p>
 </div>
+<div class="paragraph">
+<p>The same applies to a bean property annotated with <code>@Context</code>. The annotation is
+placed on the setter method, i.e. a method <code>setX</code> with a single parameter. When
+the method is also annotated with <code>@Inject</code>, implementations MUST treat its
+parameter as <code>@Context</code>-qualified.</p>
+</div>
 </div>
 <div class="sect5">
 <h6 id="resource-method-parameter-injection"><a class="anchor" href="#resource-method-parameter-injection"></a>Resource Method Parameter Injection</h6>
@@ -6308,22 +6477,31 @@ the request context.</p>
 </li>
 <li>
 <p><strong>Bean parameters</strong>: Annotated with <code>@BeanParam</code> to inject a custom parameter
-aggregator object. The <code>@BeanParam</code> annotation is a CDI qualifier. When running
-with an active CDI container, the aggregator bean is created and injected by CDI
-like any other CDI-managed type: <code>@Inject</code> fields are injected normally, and
-fields annotated with parameter extraction annotations are resolved via the same
-qualifier mechanism used for resource method parameters (see <a href="#cdi-producers">Required CDI Producers</a>).</p>
+aggregator object. The <code>@BeanParam</code> annotation is a CDI qualifier. The class of
+the aggregator SHOULD be a <code>@Dependent</code> bean, e.g. by annotating it with
+<code>@Dependent</code>. If it is a bean, implementations MUST obtain the aggregator from CDI,
+which injects it like any other bean: <code>@Inject</code> fields are injected normally, and
+<code>@Inject</code> fields annotated with parameter extraction annotations are resolved via
+the same qualifier mechanism used for resource method parameters (see
+<a href="#cdi-producers">Required CDI Producers</a>). The aggregator SHOULD NOT have a normal scope, as the client
+proxy injected for it does not hold the parameter values in its fields, e.g. when
+it is validated. If the class of the aggregator is not a bean, implementations MAY
+make it a <code>@Dependent</code> bean, or create and inject it as in an environment without
+CDI; such an aggregator is not portable.</p>
 </li>
 <li>
 <p><strong>Jakarta REST context types</strong>: <code>Application</code>, <code>Configuration</code>, <code>HttpHeaders</code>,
 <code>Providers</code>, <code>Request</code>, <code>ResourceContext</code>, <code>ResourceInfo</code>, <code>SecurityContext</code>,
-<code>Sse</code>, and <code>UriInfo</code>. These types are identified by type alone. Implementations MUST
-provide CDI producers as specified in <a href="#cdi-producers">Required CDI Producers</a>.</p>
+<code>Sse</code>, and <code>UriInfo</code>. These types are identified by type alone, optionally
+qualified with <code>@Context</code>. Implementations MUST provide CDI producers as specified
+in <a href="#cdi-producers">Required CDI Producers</a>. In a Servlet container, the Servlet-defined types listed in
+<a href="#servlet_container">Servlet Container</a> are identified the same way.</p>
 </li>
 <li>
 <p><strong>Entity parameter</strong>: The request entity body, deserialized using a <code>MessageBodyReader</code>.
-Identified as a parameter that is NOT annotated with any Jakarta REST parameter annotation,
-is NOT a Jakarta REST context type (listed above), and is NOT <code>AsyncResponse</code> or <code>SseEventSink</code>.
+Identified as a parameter that is NOT annotated with any Jakarta REST parameter annotation
+or with <code>@Context</code>, is NOT a Jakarta REST context type (listed above) or, in a Servlet
+container, a Servlet-defined type, and is NOT <code>AsyncResponse</code> or <code>SseEventSink</code>.
 Only one entity parameter is allowed per resource method.</p>
 </li>
 <li>
@@ -6398,6 +6576,7 @@ or constructor injection as shown in <a href="#cdi-injection-model">Injection Mo
 }
 
 <span class="comment">// Bean parameter example</span>
+<span class="annotation">@Dependent</span>
 <span class="directive">public</span> <span class="type">class</span> <span class="class">SearchParams</span> {
     <span class="annotation">@Inject</span>
     <span class="annotation">@QueryParam</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">q</span><span class="delimiter">&quot;</span></span>)
@@ -6448,7 +6627,8 @@ parameter extraction to enable their injection into CDI-managed beans.</p>
 <div class="paragraph">
 <p>The following context types MUST be made available for CDI injection. The suggested
 scope for each type is listed, though implementations MAY use different scopes if
-appropriate:</p>
+appropriate. Regardless of scope, each type MUST behave as described following the
+table:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 4. Required CDI Producers for Jakarta REST Types</caption>
@@ -6477,7 +6657,7 @@ appropriate:</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>HttpHeaders</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RequestScoped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Dependent</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Request HTTP headers</p></td>
 </tr>
 <tr>
@@ -6487,7 +6667,7 @@ appropriate:</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Request</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RequestScoped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Dependent</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Request information for content negotiation</p></td>
 </tr>
 <tr>
@@ -6497,12 +6677,12 @@ appropriate:</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceInfo</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RequestScoped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Dependent</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Matched resource class and method information</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>SecurityContext</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RequestScoped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Dependent</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Security context of current request</p></td>
 </tr>
 <tr>
@@ -6512,11 +6692,24 @@ appropriate:</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>UriInfo</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RequestScoped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Dependent</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">URI and path information</p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>The Jakarta REST context types listed above always reflect the request, or client
+invocation, being processed when they are used by code the implementation invokes,
+regardless of when they were injected. For example, an injected <code>Configuration</code>
+reflects the providers and properties registered by a <code>DynamicFeature</code> for the
+matched resource method, although the resource is injected before the method is
+matched. This includes providers invoked to complete a response after asynchronous
+processing resumes (see <a href="#async_response">AsyncResponse</a> and <a href="#completionstage">CompletionStage</a>), which may run
+on a thread other than the one on which the request was dispatched. When a Jakarta
+REST context type is used from a thread managed by the application, such as one
+started by a resource method before it resumes an <code>AsyncResponse</code>, its behavior is
+not specified.</p>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -6531,6 +6724,67 @@ Jakarta REST implementation handles these types directly.
 </td>
 </tr>
 </table>
+</div>
+<div id="context-qualifier" class="paragraph">
+<p><strong>The <code>@Context</code> Qualifier</strong></p>
+</div>
+<div class="paragraph">
+<p><code>@Context</code> is a CDI qualifier. An injection point qualified with <code>@Context</code>
+resolves to the instance managed by the Jakarta REST implementation, independent of
+any other bean of the same type in the deployment.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The context types listed in <a href="#cdi-producers">Required CDI Producers</a>, except <code>Application</code>, MUST be
+resolvable both with the <code>@Default</code> qualifier and with the <code>@Context</code> qualifier.
+These types are defined by
+Jakarta REST, so <code>@Inject UriInfo</code> and <code>@Inject @Context UriInfo</code> resolve to the
+same context object.</p>
+</li>
+<li>
+<p>For the Servlet-defined types, implementations MUST register <code>@Context</code>-qualified
+beans as specified in <a href="#servlet_container">Servlet Container</a>.</p>
+</li>
+<li>
+<p>For <code>Application</code>, implementations MUST register a <code>@Context</code>-qualified bean
+that resolves to the <code>Application</code> instance deployed by the implementation.
+Implementations MUST make each deployed <code>Application</code> subclass annotated with
+<code>@ApplicationPath</code> a CDI bean, unless it is excluded from CDI bean management,
+e.g. via <code>@Vetoed</code>. Any other deployed <code>Application</code> subclass, e.g. one
+deployed through the <code>web.xml</code>, is a CDI bean only if CDI discovers it, e.g.
+because it declares a bean defining annotation such as <code>@ApplicationScoped</code>;
+otherwise implementations MAY instantiate it directly. Implementations MUST
+obtain the deployed instance from CDI if its subclass is a CDI bean, unless an
+instance was passed to <code>SeBootstrap</code>.
+When an <code>Application</code> instance is passed to
+<code>SeBootstrap</code>, implementations SHOULD make that instance the bean for its type,
+e.g. as a <code>@Singleton</code> synthetic bean. Implementations MUST only register a
+<code>@Default</code> bean for <code>Application</code> if no bean of that type exists.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Use <code>@Inject @Context Application</code> to inject the deployed <code>Application</code>, and
+<code>@Inject MyApplication</code> to inject the application&#8217;s own subclass.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Beans for the context types listed in <a href="#cdi-producers">Required CDI Producers</a>, except <code>Application</code>, are
+reserved for the implementation. Applications MUST NOT define a bean, with any qualifier, for these
+types. A CDI container only reports such a bean as an ambiguous dependency at an
+injection point resolving to both beans; otherwise the application&#8217;s bean is
+silently ignored. Implementations SHOULD therefore treat an application-defined
+<code>@Default</code> or <code>@Context</code>-qualified bean for one of these types as a definition
+error.</p>
 </div>
 <div class="paragraph">
 <p><strong>Parameter Extraction Producers</strong></p>
@@ -6560,7 +6814,7 @@ that act as CDI qualifiers:</p>
 <p><code>@FormParam</code> - Extract form parameter values from request entity</p>
 </li>
 <li>
-<p><code>@BeanParam</code> - Create and populate a parameter aggregator bean</p>
+<p><code>@BeanParam</code> - Obtain a parameter aggregator, see the bean parameters in <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a></p>
 </li>
 </ul>
 </div>
@@ -6623,12 +6877,73 @@ pattern for deferred resolution.
 CDI-managed beans, independent of what <code>Application.getClasses()</code> returns.
 The <code>getClasses()</code> method controls which classes are used for Jakarta REST
 request processing, not which classes are managed by CDI. Implementations MUST
-obtain resource and provider instances from CDI for classes that are CDI beans.
+obtain resource and provider instances from CDI for classes that are CDI beans,
+except for classes loaded with <code>java.util.ServiceLoader</code>, see <a href="#services">Services</a>.
 For classes excluded from CDI bean management (e.g., via <code>@Vetoed</code>),
-implementations MAY instantiate them directly.</p>
+implementations MAY instantiate them directly. Whether the implementation
+performs field and property injection on these instances is
+implementation-specific.</p>
 </div>
 <div class="paragraph">
-<p>Instances from <code>Application.getSingletons()</code> are not CDI-managed.</p>
+<p>Instances returned from <code>Application.getSingletons()</code>, passed to
+<code>Configurable.register(Object)</code> or loaded with <code>java.util.ServiceLoader</code> (see
+<a href="#services">Services</a>) are used as-is and are not CDI-managed, even if their class is a
+CDI bean. Whether the implementation performs field and property injection on
+them is implementation-specific. Supplying a CDI contextual reference through
+<code>Application.getSingletons()</code>, or through <code>Configurable.register(Object)</code> for
+the server runtime, e.g. in a <code>Feature</code>, is not portable. Applications let CDI
+discover the class, or return it from <code>Application.getClasses()</code>, instead.
+Registering a CDI contextual reference with a <code>Client</code>, <code>ClientBuilder</code> or
+<code>WebTarget</code> is portable, see <a href="#cdi-client">Client</a>.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="cdi-client"><a class="anchor" href="#cdi-client"></a>11.2.2.3. Client</h5>
+<div class="paragraph">
+<p>Implementations MUST provide a bean of type <code>Client</code> with the <code>@Default</code>
+qualifier and the scope <code>@ApplicationScoped</code>, unless the application defines a
+<code>@Default</code> bean of type <code>Client</code>. This <code>Client</code> is closed when the application is
+shut down. If the application defines a <code>@Default</code> bean of type <code>ClientBuilder</code>,
+implementations MUST build this <code>Client</code> from it, and obtain the <code>ClientBuilder</code>
+bean only once. A <code>ClientBuilder</code> is mutable and not thread-safe, so such a bean
+should be <code>@Dependent</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@ApplicationScoped</span>
+<span class="directive">public</span> <span class="type">class</span> <span class="class">ClientBuilderProducer</span> {
+
+    <span class="annotation">@Produces</span>
+    <span class="annotation">@Dependent</span>
+    <span class="directive">public</span> ClientBuilder clientBuilder(AuthFilter authFilter) {
+        <span class="comment">// AuthFilter is a CDI bean that is not annotated with @Provider</span>
+        <span class="keyword">return</span> ClientBuilder.newBuilder()
+                .register(authFilter);
+    }
+}
+
+<span class="annotation">@Path</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">/orders</span><span class="delimiter">&quot;</span></span>)
+<span class="directive">public</span> <span class="type">class</span> <span class="class">OrderResource</span> {
+
+    <span class="annotation">@Inject</span>
+    Client client;
+    ...
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Applications that need clients with a different configuration define their own
+<code>Client</code> beans with a qualifier. Only the <code>@Default</code> <code>Client</code> bean is defined by
+this specification.</p>
+</div>
+<div class="paragraph">
+<p>A provider registered with a <code>Client</code>, <code>ClientBuilder</code> or <code>WebTarget</code> applies
+only to that client. Several clients may share an instance of the provider, e.g.
+an <code>@ApplicationScoped</code> bean registered with each of them, so portable providers
+do not rely on having an instance per client. Providers registered by class that
+are CDI beans are obtained from CDI, see <a href="#cdi-application-methods">CDI Bean Discovery and Application Methods</a>. A
+CDI-managed provider instance may also be registered, e.g. one injected into a
+<code>ClientBuilder</code> producer as shown above.</p>
 </div>
 </div>
 </div>
@@ -6670,11 +6985,19 @@ non-portability.</p>
 <div class="paragraph">
 <p>In a product that supports EJBs, an implementation MUST support the use
 of stateless and singleton session beans as root resource classes,
-providers and <code>Application</code> subclasses. JAX-RS annotations can be
+providers and <code>Application</code> subclasses. Jakarta REST annotations can be
 applied to methods in an EJB’s local interface or directly to methods in
 a no-interface EJB. Resource class annotations (like <code>@Path</code>) MUST be
 applied to an EJB’s class directly following the annotation inheritance
 rules defined in <a href="#annotationinheritance">Annotation Inheritance</a>.</p>
+</div>
+<div class="paragraph">
+<p>The default scopes defined in <a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a> do not apply to stateless and singleton
+session beans. A stateless or singleton session bean used as a root
+resource class, provider or <code>Application</code> subclass that does not declare a scope has the scope
+the CDI specification defines for a bean that declares none, i.e. <code>@Dependent</code>. The scope
+requirements for providers and <code>Application</code> subclasses in <a href="#cdi">Context and Dependency Injection (CDI)</a> do not apply to these session
+beans.</p>
 </div>
 <div class="paragraph">
 <p>For example, a stateless EJB that implements a local interface can be
@@ -7019,7 +7342,8 @@ the corresponding HTTP header is not included in the request.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Field, method or parameter</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Identifies an injection target for one of
 the types listed in <a href="#contexttypes">Context Types</a> or the applicable section of
-Chapter <a href="#environment">Environment</a>.</p></td>
+Chapter <a href="#environment">Environment</a>. In CDI environments, a CDI qualifier, see
+<a href="#context-qualifier">The @Context Qualifier</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>HttpMethod</code></p></td>
@@ -7273,16 +7597,32 @@ or directly using the <code>ResponseBuilder.location</code> method.</p></td>
 </li>
 <li>
 <p><a href="#cdi">Context and Dependency Injection (CDI)</a>: Updated <code>@ApplicationPath</code>, <code>@Path</code>, and <code>@Provider</code> annotations to be CDI stereotype
-annotations with default scopes (<code>@ApplicationScoped</code> for <code>@ApplicationPath</code> and <code>@Provider</code>,
-<code>@RequestScoped</code> for <code>@Path</code>) (<a href="https://github.com/jakartaee/rest/issues/556">#556</a>, <a href="https://github.com/jakartaee/rest/issues/952">#952</a>)</p>
+annotations. A bean that does not declare a scope defaults to <code>@ApplicationScoped</code> for <code>Application</code> subclasses and
+providers, and <code>@RequestScoped</code> for resource classes (<a href="https://github.com/jakartaee/rest/issues/556">#556</a>, <a href="https://github.com/jakartaee/rest/issues/952">#952</a>)</p>
 </li>
 <li>
 <p><a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>: Parameter extraction annotations (<code>@QueryParam</code>, <code>@PathParam</code>,
 <code>@HeaderParam</code>, <code>@MatrixParam</code>, <code>@CookieParam</code>, <code>@FormParam</code>) now act as CDI qualifiers (<a href="https://github.com/jakartaee/rest/issues/569">#569</a>)</p>
 </li>
 <li>
-<p><a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>: Fields in CDI-managed beans must use <code>@Inject</code> instead of the
-deprecated <code>@Context</code> annotation (<a href="https://github.com/jakartaee/rest/issues/569">#569</a>, <a href="https://github.com/jakartaee/rest/issues/1209">#1209</a>)</p>
+<p><a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>: In environments that support CDI, only injection performed by CDI is portable;
+a field or bean property annotated with <code>@Context</code> or a parameter extraction annotation but not <code>@Inject</code>
+is not portable in CDI-managed beans (<a href="https://github.com/jakartaee/rest/issues/569">#569</a>, <a href="https://github.com/jakartaee/rest/issues/1209">#1209</a>)</p>
+</li>
+<li>
+<p><a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>: The class of a <code>@BeanParam</code> aggregator should be a <code>@Dependent</code> bean, which
+implementations obtain from CDI; an aggregator whose class is not a bean is not portable</p>
+</li>
+<li>
+<p><a href="#cdi-application-methods">CDI Bean Discovery and Application Methods</a>: Injection into classes excluded from CDI bean management, into
+application-supplied instances and into <code>Feature</code> and <code>DynamicFeature</code> instances loaded with <code>ServiceLoader</code> is
+implementation-specific; these instances are not CDI-managed, even if their class is a CDI bean. Supplying a CDI
+contextual reference through <code>getSingletons()</code>, or through <code>register(Object)</code> for the server runtime, is not portable;
+registering one with a client is portable</p>
+</li>
+<li>
+<p><a href="#services">Services</a>: A class loaded with <code>ServiceLoader</code> that is also discovered as a provider, e.g. through <code>@Provider</code>,
+is registered only as the loaded instance</p>
 </li>
 <li>
 <p><a href="#cdi-injection-model">Injection Model for CDI-Managed Resources</a>: Resource method parameters support only Jakarta REST context types,
@@ -7298,18 +7638,75 @@ used as resource method parameters, not as injectable fields (<a href="https://g
 extraction annotations (<a href="https://github.com/jakartaee/rest/issues/569">#569</a>)</p>
 </li>
 <li>
-<p>Deprecated <code>@Context</code> annotation for removal in a future release (<a href="https://github.com/jakartaee/rest/issues/569">#569</a>, <a href="https://github.com/jakartaee/rest/issues/1209">#1209</a>)</p>
+<p><a href="#cdi-producers">Required CDI Producers</a>: Jakarta REST context types reflect the request being processed when used by code the
+implementation invokes, regardless of when they were injected, including providers invoked after asynchronous
+processing resumes; the suggested scope for request-specific context types is <code>@Dependent</code> rather than
+<code>@RequestScoped</code></p>
+</li>
+<li>
+<p><a href="#async_cdi_contexts">CDI Contexts</a>: Beans with a normal scope other than <code>@ApplicationScoped</code> are not guaranteed to be
+usable in code that runs after asynchronous processing resumes</p>
+</li>
+<li>
+<p><a href="#context-qualifier">The @Context Qualifier</a>: <code>@Context</code> is a CDI qualifier; <code>@Inject @Context</code> resolves to the instance
+managed by the Jakarta REST implementation. Implementations must make context types resolvable with
+both <code>@Default</code> and <code>@Context</code>, and applications must not define beans for them</p>
+</li>
+<li>
+<p><a href="#cdi">Context and Dependency Injection (CDI)</a>: <code>Application</code> subclasses that are CDI beans must be <code>@ApplicationScoped</code> or <code>@Singleton</code>; a subclass that does
+not declare a scope is <code>@ApplicationScoped</code></p>
+</li>
+<li>
+<p><a href="#cdi">Context and Dependency Injection (CDI)</a>: The portable scopes for providers that are CDI beans are <code>@ApplicationScoped</code>, <code>@Singleton</code> and
+<code>@Dependent</code>; a provider that does not declare a scope is <code>@ApplicationScoped</code>, a <code>@Dependent</code> provider has one instance
+for each application or client it is applied to, and other scopes are not portable</p>
+</li>
+<li>
+<p><a href="#ejbs">Enterprise Java Beans (EJBs)</a>: The default scopes of resource classes, providers and <code>Application</code> subclasses do not
+apply to stateless and singleton session beans; a session bean that does not declare a scope is <code>@Dependent</code></p>
+</li>
+<li>
+<p><a href="#cdi-client">Client</a>: Implementations must provide an <code>@ApplicationScoped</code> <code>@Default</code> <code>Client</code> bean, built from
+a <code>@Default</code> <code>ClientBuilder</code> bean if the application defines one; providers registered with a client apply
+only to that client, and may be shared by several clients</p>
+</li>
+<li>
+<p><a href="#contexttypes">Context Types</a>: An injected <code>Configuration</code> or <code>Providers</code> resolves, on each provider method invocation,
+to that of the invoking runtime, i.e. the <code>Client</code> or the server runtime</p>
+</li>
+<li>
+<p><a href="#automatic_discovery">Automatic Discovery</a>: Whether providers discovered through <code>@Provider</code> are applied to clients is
+implementation-specific; portable applications register client providers explicitly</p>
+</li>
+<li>
+<p><a href="#context-qualifier">The @Context Qualifier</a>: <code>@Inject @Context Application</code> injects the deployed <code>Application</code>;
+each deployed <code>Application</code> subclass annotated with <code>@ApplicationPath</code>, or discovered by CDI, is a CDI bean
+and can be injected by its own type</p>
 </li>
 <li>
 <p>Deprecated <code>@Suspended</code> annotation in 5.0 for removal in a future release; use type-alone approach
 for <code>AsyncResponse</code> in CDI environments (<a href="https://github.com/jakartaee/rest/issues/1209">#1209</a>)</p>
 </li>
 <li>
-<p><a href="#servlet_container">Servlet Container</a>: Deprecated <code>@Context</code> injection for Servlet-defined types; use CDI
-injection (<code>@Inject</code>) as specified by Jakarta Servlet and Jakarta EE Platform specifications (<a href="https://github.com/jakartaee/rest/issues/1214">#1214</a>)</p>
+<p><a href="#servlet_container">Servlet Container</a>: Implementations must register <code>@Context</code>-qualified beans for Servlet-defined
+types; applications should use <code>@Inject @Context</code> for these types (<a href="https://github.com/jakartaee/rest/issues/1214">#1214</a>)</p>
 </li>
 <li>
 <p>Scoped Additional Requirements section to non-CDI environments; CDI specification defines bean lifecycle behaviors for CDI-managed beans (<a href="https://github.com/jakartaee/rest/issues/1215">#1215</a>)</p>
+</li>
+<li>
+<p><a href="#validation_and_error_reporting">Validation and Error Reporting</a>: Replaced the recommended validation phases with requirements: implementations
+must validate the fields and properties of the resource instances they create that are injected with parameter
+extraction annotations, as well as resource method parameters and returned values; validating other fields,
+properties and class-level constraints, and the instances returned from sub-resource locators, is optional</p>
+</li>
+<li>
+<p><a href="#validation_and_error_reporting">Validation and Error Reporting</a>: Implementations may skip values already validated for the same request, e.g. by
+the CDI method validation defined by Jakarta Validation, but must still validate every value they are required to validate</p>
+</li>
+<li>
+<p><a href="#default_validation_mode">Default Validation Mode</a>: A resource method whose signature obeys the rules for getters follows the default
+validation rules of Jakarta Validation and is no longer always validated</p>
 </li>
 </ul>
 </div>
@@ -8211,7 +8608,7 @@ for the java VM. See <a href="https://github.com/ReactiveX/RxJava" class="bare">
 </div>
 <div id="footer">
 <div id="footer-text">
- 5.0.0-M1<br/>
+ 5.0.0-M2<br/>
 Last updated 2024-01-24 16:11:47 -0800
 </div>
 </div>
