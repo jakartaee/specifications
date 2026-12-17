@@ -13,7 +13,7 @@ This release aims to remove Security Manager-related code from the API, along wi
 the Jakarta EE 12 platform.
 
 ### New features, enhancements or additions
-none
+TCK migrated from JavaTest to JUnit
 
 ###  Removals, deprecations or backwards incompatible changes
 * Remove references to Security Manager
@@ -27,18 +27,15 @@ none
 
 * [Jakarta Activation 2.2 Release Record](https://projects.eclipse.org/projects/ee4j.jaf/releases/2.2)
     * [Jakarta EE Platform 12 Release Plan](https://jakartaee.github.io/platform/jakartaee12/JakartaEE12ReleasePlan)
-* [Jakarta Activation 2.2-M2 Specification Document](./jakarta-activation-spec-2.2-M2.pdf) (PDF)
-* [Jakarta Activation 2.2-M2 Specification Document](./jakarta-activation-spec-2.2-M2.html) (HTML)
-* [Jakarta Activation 2.2-M2 Javadoc](./apidocs)
-<!-- TBD
-* [Jakarta Activation 2.2-M2 TCK](https://download.eclipse.org/jakartaee/activation/2.2-M2/jakarta-activation-tck-2.2-M2.0.zip)
-  ([sig](https://download.eclipse.org/jakartaee/activation/2.2-M2/jakarta-activation-tck-2.2-M2.0.zip.sig),
-  [sha](https://download.eclipse.org/jakartaee/activation/2.2-M2/jakarta-activation-tck-2.2-M2.0.zip.sha256),
-  [pub](https://jakarta.ee/specifications/jakartaee-spec-committee.pub))
+* [Jakarta Activation 2.2-M3 Specification Document](./jakarta-activation-spec-2.2-M3.pdf) (PDF)
+* [Jakarta Activation 2.2-M3 Specification Document](./jakarta-activation-spec-2.2-M3.html) (HTML)
+* [Jakarta Activation 2.2-M3 Javadoc](./apidocs)
+* [Jakarta Activation 2.2-M1 TCK](https://download.eclipse.org/ee4j/jaf/jakartaee12/staged/eftl/jakarta-activation-tck-2.2.0-M1.zip)
+  ([info](https://download.eclipse.org/ee4j/jaf/jakartaee12/staged/eftl/jakarta-activation-tck-2.2.0-M1.info))
     * For all TCK releases, see [download directory](https://download.eclipse.org/jakartaee/activation/2.2)
--->
+
 * Maven coordinates
-    * [jakarta.activation:jakarta.activation-api:jar:2.2.0-M2](https://central.sonatype.com/artifact/jakarta.activation/jakarta.activation-api/2.2.0-M2/jar)
+    * [jakarta.activation:jakarta.activation-api:jar:2.2.0-M3](https://central.sonatype.com/artifact/jakarta.activation/jakarta.activation-api/2.2.0-M3/jar)
 
 # Ballots
 
