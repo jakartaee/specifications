@@ -6,6 +6,11 @@ summary: "Release for Jakarta EE 10"
 
 ## API Changes
 
+### CHANGES IN THE 4.0.6 RELEASE
+
+* improved input handling in parser defaults and DatatypeConverter
+* fixed NPE in jakarta/xml/bind/ServiceLoaderUtil.java method lookupUsingOSGiServiceLoader
+
 ### CHANGES IN THE 4.0.5 RELEASE
 
 * restores permissive base64 encoding
@@ -40,6 +45,13 @@ summary: "Release for Jakarta EE 10"
 
 
 ## TCK Changes
+
+### CHANGES IN THE 4.0.5 RELEASE
+
+#### Addressed Issues
+
+* [#237](https://github.com/jakartaee/jaxb-tck/issues/237) 1,001 xml_schema document tests reject a valid java.util.List implementation
+* [#234](https://github.com/jakartaee/jaxb-tck/issues/234) DatatypeConverter tests fail or pass depending on the order of the test cases
 
 ### CHANGES IN THE 4.0.4 RELEASE
 
