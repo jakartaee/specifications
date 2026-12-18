@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"m":"jakarta.activation","l":"jakarta.activation"},{"m":"jakarta.activation","l":"jakarta.activation.spi"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"m":"jakarta.activation","l":"jakarta.activation"},{"m":"jakarta.activation","l":"jakarta.activation.spi"}];updateSearchResults();
