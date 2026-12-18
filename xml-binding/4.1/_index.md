@@ -13,10 +13,12 @@ required by the Jakarta EE 12 platform.
 ### New features, enhancements or additions
 <!-- List here -->
 * Add @Repeatable to XmlJavaTypeAdapter, XmlElement, XmlElementRef and XmlSchemaType annotations
+* Move TCK from JavaTest to JUnit
 
 ### Removals, deprecations or backwards incompatible changes
 <!-- List here -->
 * Remove usages of and references to Security Manager
+* Remove dependency on make, JBake, JavaTest from TCK
 
 ### Minimum Java SE Version
 <!-- Specify the minimum required Java SE version for this specification -->
@@ -25,16 +27,16 @@ required by the Jakarta EE 12 platform.
 # Details
 
 * [Jakarta XML Binding 4.1 Release Record](https://projects.eclipse.org/projects/ee4j.jaxb/releases/4.1)
-* [Jakarta XML Binding 4.1-M1 Specification Document](./jakarta-xml-binding-spec-4.1-M1.pdf) (PDF)
-* [Jakarta XML Binding 4.1-M1 Specification Document](./jakarta-xml-binding-spec-4.1-M1.html) (HTML)
-* [Jakarta XML Binding 4.1-M1 Javadoc](./apidocs)
-* [Jakarta XML Binding 4.1-M1 XML Schema](https://jakarta.ee/xml/ns/jaxb/bindingschema_4_1.xsd)
+* [Jakarta XML Binding 4.1-M2 Specification Document](./jakarta-xml-binding-spec-4.1-M2.pdf) (PDF)
+* [Jakarta XML Binding 4.1-M2 Specification Document](./jakarta-xml-binding-spec-4.1-M2.html) (HTML)
+* [Jakarta XML Binding 4.1-M2 Javadoc](./apidocs)
+* [Jakarta XML Binding 4.1-M2 XML Schema](https://jakarta.ee/xml/ns/jaxb/bindingschema_4_1.xsd)
+* [Jakarta XML Binding 4.1-M1 TCK](https://download.eclipse.org/ee4j/jaxb/jakartaee12/staged/eftl/jakarta-xml-bind-tck-4.1.0-M1.zip)
+  ([info](https://download.eclipse.org/ee4j/jaxb/jakartaee12/staged/eftl/jakarta-xml-bind-tck-4.1.0-M1.info))
+    * For all TCK releases, see [download directory](https://download.eclipse.org/jakartaee/xml-binding/4.1)
+
 * Maven coordinates
-    * [jakarta.xml.bind:jakarta.xml.bind-api:jar:4.1.0-M1](https://central.sonatype.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api/4.1.0-M1/jar)
-<!--
-* [Jakarta XML Binding 4.1 TCK](https://download.eclipse.org/jakartaee/xml-binding/4.1/jakarta-xml-binding-tck-4.1.0.zip)  ([sig](https://download.eclipse.org/jakartaee/xml-binding/4.1/jakarta-xml-binding-tck-4.1.0.zip.sig),  [sha](https://download.eclipse.org/jakartaee/xml-binding/4.1/jakarta-xml-binding-tck-4.1.0.zip.sha256),  [pub](https://jakarta.ee/specifications/jakartaee-spec-committee.pub))
-    * For all TCK releases, see [download directory](https://download.eclipse.org/jakartaee/xml-binding/4.1/)
--->
+    * [jakarta.xml.bind:jakarta.xml.bind-api:jar:4.1.0-M2](https://central.sonatype.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api/4.1.0-M2/jar)
 
 # Compatible Implementations
 <!--
