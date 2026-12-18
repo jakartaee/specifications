@@ -46,10 +46,10 @@ See the [Jakarta RESTful Web Services 5.0 Release Plan](https://projects.eclipse
 <!-- Change back to this for the final release
 * [Jakarta RESTful Web Services 5.0.0 TCK](https://download.eclipse.org/jakartaee/restful-ws/5.0/jakarta-restful-ws-tck-5.0.0.zip)  ([sig](https://download.eclipse.org/jakartaee/restful-ws/5.0/jakarta-restful-ws-tck-5.0.0.zip.sig),  [sha](https://download.eclipse.org/jakartaee/restful-ws/5.0/jakarta-restful-ws-tck-5.0.0.zip.sha256),  [pub](https://jakarta.ee/specifications/jakartaee-spec-committee.pub))
 -->
-* [Jakarta RESTful Web Services 5.0.0-M1 TCK](https://download.eclipse.org/ee4j/restful-ws/tck/eftl/jakarta-restful-ws-tck-5.0.0-M1.zip)
+* [Jakarta RESTful Web Services 5.0.0-M2 TCK](https://download.eclipse.org/ee4j/restful-ws/tck/eftl/jakarta-restful-ws-tck-5.0.0-M2.zip)
     * For all TCK releases, see the download directory [here](http://download.eclipse.org/jakartaee/restful-ws/5.0/).
  * Maven coordinates
-    * [jakarta.ws.rs:jakarta.ws.rs-api:jar:5.0.0-M1](https://central.sonatype.com/artifact/jakarta.ws.rs/jakarta.ws.rs-api/5.0.0-M1/jar)
+    * [jakarta.ws.rs:jakarta.ws.rs-api:jar:5.0.0-M2](https://central.sonatype.com/artifact/jakarta.ws.rs/jakarta.ws.rs-api/5.0.0-M2/jar)
 
 # Compatible Implementations
 <!--
