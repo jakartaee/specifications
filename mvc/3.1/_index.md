@@ -1,6 +1,6 @@
 ---
 title: "Jakarta MVC 3.1 (Under Development)"
-date: 2025-05-15
+date: 2025-05-16
 summary: "Release aligned with Jakarta EE 12"
 ---
 
