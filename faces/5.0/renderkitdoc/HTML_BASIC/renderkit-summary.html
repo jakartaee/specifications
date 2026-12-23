@@ -136,12 +136,12 @@ parent.document.title="Standard HTML RenderKit";
        their user agents.</p>
 
        <p>Compliant implementations must only generate JavaScript in the
-       <a href="jakarta.faces.commandjakarta.faces.Link.html"><code>jakarta.faces.Link</code></a> and 
+       <a href="jakarta.faces.commandjakarta.faces.Link.html"><code>jakarta.faces.Link</code></a> and
        <a href="jakarta.faces.commandjakarta.faces.Button.html"><code>jakarta.faces.Button</code></a>
        Renderers for the <code>jakarta.faces.Command</code></a> component.
        The generation of JavaScript in any other Renderer in the
        HTML_BASIC renderkit is not permitted.  However, any JavaScript
-       code provided by the user as the value of an <code>ignored-by-renderer</code> 
+       code provided by the user as the value of an <code>ignored-by-renderer</code>
        attribute, such as "onmouseover", is excluded from this restriction.</p>
 
      </ul>
@@ -154,7 +154,7 @@ parent.document.title="Standard HTML RenderKit";
        <p>Components that implement the <code>jakarta.faces.component.behavior.ClientBehaviorHolder</code>
        interface are eligable to have <code>ClientBehavior</code> instances attached to them. The standard
        renderers are responsible for inserting the scripts produced by client behaviors into the component's
-       rendered content.  Components may obtain script from multiple sources.  Event handler scripts may be specified 
+       rendered content.  Components may obtain script from multiple sources.  Event handler scripts may be specified
        by page authors, scripts may be produced by client behaviors and renderers may produce ther own scripts.
        When multiple scripts are present, the scripts must be chained together in this order:
        </p>
@@ -167,8 +167,8 @@ parent.document.title="Standard HTML RenderKit";
        If any of the scripts in the chain returns <code>false</code>, subsequent script must not be executed.
        The specification provides a utility function <code>faces.util.chain</code> to handle this capability.  If there
        are <code>UIParameter</code> children the parameter names and values must be passed into the client behavior
-       getScript method via the <code>ClientBehaviorContext</code>.</p> 
-         
+       getScript method via the <code>ClientBehaviorContext</code>.</p>
+
      </ul>
      </div>
 
@@ -195,7 +195,24 @@ parent.document.title="Standard HTML RenderKit";
        with the same name as a <em>renderer specific attribute</em>, the
        <em>pass through attribute</em> takes precedence.  <em>Pass
        through attributes</em> are rendered as if they were passed to
-       <code>ResponseWriter.writeURIAttribute()</code>.</p>
+       <code>ResponseWriter.writeURIAttribute()</code>.
+       <span class="changed_modified_5_0">As an exception, when the attribute
+       name starts with 'on' and the substring after 'on' names a DOM event,
+       the implementation MAY instead arrange for the attribute's script
+       value to be invoked on that DOM event at runtime, provided the
+       observable behavior &mdash; including any chaining required by
+       <a href="#general_behavior_encoding">&sect;general_behavior_encoding</a>
+       and short-circuit-on-<code>false</code> semantics &mdash; is
+       preserved.  Preserving it requires the runtime to be able to identify
+       the element, and to have the script in place before the event can be
+       dispatched.  A mechanism which takes effect only after the element has
+       been parsed therefore cannot be used for the <code>load</code> and
+       <code>error</code> events of an element whose fetch of an external
+       resource begins when the element is parsed, such as
+       <code>script</code>, <code>link</code>, <code>img</code> and
+       <code>iframe</code>, as those events may already have been dispatched
+       by the time it runs.  Where no mechanism preserves the observable
+       behavior, the implementation must render the attribute.</span></p>
 
 
      </ul>
@@ -210,7 +227,17 @@ parent.document.title="Standard HTML RenderKit";
          and the attribute name starts with 'on'
          and the substring after 'on' is contained in <code>ClientBehaviorHolder#getEventNames()</code>
          and it is not available as a <em>renderer specific attribute</em>,
-         then it must be rendered the same way as a <em>pass through attribute</em>.
+         then the implementation must ensure that the attribute's script value
+         is invoked on the corresponding DOM event, chained with any client
+         behavior scripts and renderer-specific scripts per the order defined
+         in <a href="#general_behavior_encoding">&sect;general_behavior_encoding</a>.
+         The implementation MAY satisfy this requirement either by rendering
+         the attribute the same way as a <em>pass through attribute</em>, or
+         by attaching the script as a DOM event listener at runtime, provided
+         the chaining order and short-circuit-on-<code>false</code> contract
+         are preserved.  Attaching the script as a DOM event listener at
+         runtime is subject to the restrictions stated in
+         <a href="#pass_through_attributes">&sect;pass_through_attributes</a>.
        </p>
      </ul>
      </div>
@@ -366,7 +393,7 @@ changed_modified_2_1 changed_modified_2_2">Render</span> the markup for a
       render a "span" element.</TD>  </TR>
   <TR>
     <TD><A HREF="jakarta.faces.Outputjakarta.faces.resource.Script.html" TARGET="rendererFrame">jakarta.faces.resource.Script</A></TD>
-    <TD> 
+    <TD>
 
             <p class="changed_modified_2_0"><span
             class="changed_modified_2_0_rev_a
@@ -404,7 +431,7 @@ changed_modified_2_1 changed_modified_2_2">Render</span> the markup for a
     <TD rowspan="1">jakarta.faces.Script</TD>
     <TD><A HREF="jakarta.faces.Scriptjakarta.faces.Websocket.html" TARGET="rendererFrame">jakarta.faces.Websocket</A></TD>
     <TD>
-<div class="changed_added_2_3">                       
+<div class="changed_added_2_3">
     <p>
         Render a JavaScript function that invokes <code>faces.</TD>  </TR>
   <TR>

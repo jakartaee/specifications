@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>param (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>param (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -74,6 +74,10 @@
             tags in either <code>ui:include</code>,
             <code>ui:composition</code>, or <code>ui:decorate</code>
             to pass the parameters.
+            <p class="changed_added_5_0">Written anywhere other than the three elements above, this tag binds the
+            name in whatever scope is in effect where it appears, and is bounded by that scope. It cannot pass
+            parameters into a tag file or a composite component, whose parameters are the attributes supplied
+            where the tag is used; use those instead.</p>
             </div>
 
         </div>
@@ -94,10 +98,7 @@
                     </thead>
                     <tbody>
                         <tr id="name" class="rowColor">
-                            <td class="colFirst"><a href="#name"><code>name</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">
+                            <td class="colFirst"><a href="#name"><code>name</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>java.lang.String</code></td><td class="colLast">
 
 
 <div class="changed_added_2_0">

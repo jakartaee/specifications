@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>event (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>event (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -111,6 +111,19 @@
               the method has no way of easily knowing where the event
               came from, but this can be useful in cases where a
               notification is needed that "an event happened".</p>
+
+              <p class="changed_added_5_0">The method that takes the
+              <code>ComponentSystemEvent</code> is invoked first. Only
+              when that throws <code>MethodNotFoundException</code>, the
+              method that takes no arguments is invoked. So when both
+              methods exist, the method that takes the
+              <code>ComponentSystemEvent</code> is invoked. When the
+              expression refers to an attribute of a composite component
+              whose <code>&lt;cc:attribute&gt;</code> declares a
+              <code>method-signature</code>, the method is invoked with
+              the arguments of that signature, so with the
+              <code>ComponentSystemEvent</code> when the signature takes
+              one.</p>
             </td>
                         </tr>
                         <tr id="type" class="altColor">

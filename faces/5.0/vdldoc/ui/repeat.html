@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>repeat (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>repeat (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -67,11 +67,25 @@
                                 <div class="block">
 
         <div class="changed_added_2_0">
-	
+
         <p><span class="changed_modified_2_2
         changed_modified_2_3 changed_modified_4_0">Use</span> this tag as an alternative to
         <code>h:dataTable</code> or <code>c:forEach</code></p> </div>
-        
+
+        <div class="changed_added_5_0">
+
+        <p>Whenever the current row changes, the per-row state of the descendant
+        <code>EditableValueHolder</code> components must be saved for the row being left and restored for the
+        row being entered, in the same manner as is required of
+        <code>UIData.setRowIndex()</code>, and regardless of the value of the
+        <code>rowStatePreserved</code> attribute. The state to be saved and restored consists of the
+        <code>localValue</code>, <code>localValueSet</code>, <code>valid</code> and
+        <code>submittedValue</code> properties.</p>
+
+        <p>This requirement concerns the state of the descendant components only. The state of the repeat
+        component itself, such as the <code>begin</code>, <code>end</code> and <code>var</code> attributes and
+        the current row index, is a separate concern which this requirement does not cover.</p> </div>
+
         </div>
                             </dd>
                         </dl>
@@ -106,7 +120,21 @@
             
             </td>
                         </tr>
-                        <tr id="end" class="altColor">
+                        <tr id="binding" class="altColor">
+                            <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
+                    </td><td class="colLast">
+                <p>Binds the component to a backing bean property, as specified
+                in section 3.1.5 "Component Bindings" of the Jakarta Faces Specification Document.
+                The Java language type of this property must be a class that extends
+                <code>jakarta.faces.component.UIComponent</code>. The scope of
+                the bean on which this property resides must be no wider than
+                request scope. If either of these conditions are not met, the
+                results are undefined.</p>
+            </td>
+                        </tr>
+                        <tr id="end" class="rowColor">
                             <td class="colFirst"><a href="#end"><code>end</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>int</code>)
@@ -121,6 +149,20 @@
                     </p>
                 </div>
             
+            </td>
+                        </tr>
+                        <tr id="id" class="altColor">
+                            <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">
+                <p>
+                The identifier of the component that Faces inserts into the
+                component tree. If an identifier is
+                not explicitly specified by the page author, Faces will assign an
+                identifier based on the algorithm
+                that it uses for all components.
+                </p>
             </td>
                         </tr>
                         <tr id="offset" class="rowColor">
@@ -148,14 +190,14 @@
             
                 <div class="changed_added_2_3">
                     <p>
-                        Controls whether the repeat component is rendered. 
-                        Valid values for this attribute are either the strings 
+                        Controls whether the repeat component is rendered.
+                        Valid values for this attribute are either the strings
                         "true" or "false" or an EL expression that evaluates to
                          either "true" or "false".
                     </p>
                     <p>
                         If this attribute's value is "false" or the value is an
-                        EL expression that evaluates to "false", the repeat 
+                        EL expression that evaluates to "false", the repeat
                         is not rendered in the page.
                     </p>
                 </div>
@@ -168,15 +210,17 @@
                                 (<i>must evaluate to </i><code>boolean</code>)
                     </td><td class="colLast">
             
-                <div class="changed_added_4_1">
+                <div class="changed_added_4_1 changed_modified_5_0">
                     <p>
-                        Boolean flag directing how the per-row component state of <code>EditableValueHolder</code> children should be handled across requests on the same view.
-                        If set to <code>true</code>, then state for <code>EditableValueHolder</code> components in each row will not be discarded before a new row is rendered.
+                        Boolean flag directing whether the full per-row component state of the children of this repeat component must be preserved on a per-row basis, as specified by <code>UIData.setRowStatePreserved()</code>.
+                        If set to <code>true</code>, then <code>StateHolder.saveState()</code> and <code>TransientStateHolder.saveTransientState()</code> must be called on the children on exiting a row, and <code>StateHolder.restoreState()</code> and <code>TransientStateHolder.restoreTransientState()</code> must be called on re-entering that row, all during the processing of the row index change.
+                        This covers any per-row state of the children, not only the <code>EditableValueHolder</code> properties which are saved and restored on every row change regardless of this attribute, as specified by <code>UIData.setRowIndex()</code>.
                         If not specified, the default value is <code>false</code>.
                     </p>
                     <p>
-                        This attribute should be set only when the current repeat component contains <code>UIForm</code> children which in turn contains <code>EditableValueHolder</code> children.
-                        This will only work reliably when the data model of the current repeat component does not change across requests on the same view by e.g. sorting, adding or removing rows.
+                        This attribute should be set when the children of the current repeat component are modified on a per-row basis, such as setting a different style class for a specific row, as such modifications are not covered by the per-row state which is saved by default.
+                        Preserving the full per-row state does add overhead, hence this attribute should be used judiciously.
+                        Per-row state is keyed on the row index, hence this will only work reliably when the data model of the current repeat component does not change across requests on the same view by e.g. sorting, adding or removing rows.
                         The alternative is to use <code>c:forEach</code> instead.
                     </p>
                 </div>
@@ -217,7 +261,7 @@
             </td>
                         </tr>
                         <tr id="value" class="altColor">
-                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Object</code>)
                     </td><td class="colLast">
@@ -228,7 +272,7 @@
                 <p>The name of a collection of items that this tag
                 iterates over. The
                 collection may be a <code>List</code>, <code>array</code>,
-                <code>java.sql.ResultSet</code>, <code>java.lang.Iterable</code>, 
+                <code>java.sql.ResultSet</code>, <code>java.lang.Iterable</code>,
                 <code>java.util.Map</code> or an individual java Object. If the
                 collection is null, this tag does nothing.</p>
 
@@ -237,14 +281,11 @@
             </td>
                         </tr>
                         <tr id="var" class="rowColor">
-                            <td class="colFirst"><a href="#var"><code>var</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">
+                            <td class="colFirst"><a href="#var"><code>var</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>java.lang.String</code></td><td class="colLast">
                 
                 <div class="changed_added_2_0 changed_modified_2_3">
                  <p>
-                  Name of the exported scoped variable for the current item of 
+                  Name of the exported scoped variable for the current item of
                   the iteration. This scoped variable has nested visibility.
                  </p>
                 </div>
@@ -252,16 +293,13 @@
             </td>
                         </tr>
                         <tr id="varStatus" class="altColor">
-                            <td class="colFirst"><a href="#varStatus"><code>varStatus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">
-                 
+                            <td class="colFirst"><a href="#varStatus"><code>varStatus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>java.lang.String</code></td><td class="colLast">
+                
                  <div class="changed_added_2_0">
                   <p>
-                   Name of the exported request scoped variable for the status 
-                   of the iteration. The object the name points to is a POJO 
-                   with the following read-only JavaBeans properties. This 
+                   Name of the exported request scoped variable for the status
+                   of the iteration. The object the name points to is a POJO
+                   with the following read-only JavaBeans properties. This
                    scoped variable has nested visibility.
                   </p>
                   <p><code>begin</code> of type Integer</p>

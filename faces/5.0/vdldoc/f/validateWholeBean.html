@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>validateWholeBean (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>validateWholeBean (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -116,16 +116,16 @@
             following actions.</p>
 
           <ul>
-                
+
             <li><p>If the feature is not enabled, return
             immediately.</p></li>
 
             <li><p>If the <em>wholeBeanValidator</em> has not yet
-            been installed, instantiate and pass it to 
+            been installed, instantiate and pass it to
                 <code>this.addValidator()</code>.</p></li>
 
             <li><p>Call <code>super.validate()</code>.</p></li>
-                
+
           </ul>
 
             </li>
@@ -137,7 +137,7 @@
             actions.  Due to the above specification, this method will
             only ever be passed the special <code>UIInput</code>
             component.</p>
-            
+
             <ul>
 
             <p>Resolve the <code>value</code> of the component to
@@ -170,7 +170,7 @@
             The copying must proceed in the following order.</p>
 
             <ol>
-            
+
         <li><p>Invoke the <code>newInstance()</code> method on the
             bean's <code>Class</code>.  If this throws
             any <code>Exception</code>, swallow it and
@@ -256,7 +256,7 @@ public class PasswordValidator implements ConstraintValidator&lt;Password, Passw
   @Override
   public boolean isValid(PasswordHolder value, ConstraintValidatorContext context) {
     boolean result;
-    
+
     result = value.getPassword1().equals(value.getPassword2());
 
     return result;
@@ -296,9 +296,9 @@ public class PasswordValidator implements ConstraintValidator&lt;Password, Passw
 @RequestScoped
 @Password(groups = PasswordValidationGroup.class)
 public class BackingBean implements PasswordHolder, Cloneable {
-    
+
     private String password1;
-    
+
     private String password2;
 
     public BackingBean() {
@@ -313,7 +313,7 @@ public class BackingBean implements PasswordHolder, Cloneable {
         other.setPassword2(this.getPassword2());
         return other;
     }
-    
+
     @NotNull(groups=PasswordValidationGroup.class)
     @Size(max=16, min=8, message="Password must be between 8 and 16 characters long",
             groups = PasswordValidationGroup.class)
@@ -337,7 +337,7 @@ public class BackingBean implements PasswordHolder, Cloneable {
     public void setPassword2(String password2) {
         this.password2 = password2;
     }
-    
+
 }
 </code></pre>
 
@@ -345,19 +345,19 @@ public class BackingBean implements PasswordHolder, Cloneable {
 <pre><code>
 &lt;h:panelGrid columns="2"&gt;
 
-    &lt;h:outputText value="Password" /&gt;  
+    &lt;h:outputText value="Password" /&gt;
     &lt;h:inputSecret id="password1" value='#{backingBean.password1}'&gt;
         &lt;f:validateBean validationGroups="PasswordValidationGroup" /&gt;
     &lt;/h:inputSecret&gt;
-    
-    &lt;h:outputText value="Password again" /&gt; 
+
+    &lt;h:outputText value="Password again" /&gt;
     &lt;h:inputSecret id="password2" value='#{backingBean.password2}'&gt;
         &lt;f:validateBean validationGroups="PasswordValidationGroup" /&gt;
     &lt;/h:inputSecret&gt;
-    
+
 &lt;/h:panelGrid&gt;
 
-&lt;f:validateWholeBean value='#{backingBean}' 
+&lt;f:validateWholeBean value='#{backingBean}'
    validationGroups="PasswordValidationGroup" /&gt;
 </code></pre>
 

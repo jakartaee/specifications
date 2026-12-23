@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>debug (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>debug (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -98,7 +98,7 @@
             debug output is enabled for multiple views based on a single bean
             property.
             </p>
-            
+
             <p class="changed_added_2_3">
               Note ui:debug only works when the ProjectStage is set to Development.
             </p>
@@ -121,7 +121,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr id="hotkey" class="rowColor">
+                        <tr id="binding" class="rowColor">
+                            <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
+                    </td><td class="colLast">
+                <p>Binds the component to a backing bean property, as specified
+                in section 3.1.5 "Component Bindings" of the Jakarta Faces Specification Document.
+                The Java language type of this property must be a class that extends
+                <code>jakarta.faces.component.UIComponent</code>. The scope of
+                the bean on which this property resides must be no wider than
+                request scope. If either of these conditions are not met, the
+                results are undefined.</p>
+            </td>
+                        </tr>
+                        <tr id="hotkey" class="altColor">
                             <td class="colFirst"><a href="#hotkey"><code>hotkey</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
@@ -138,6 +152,20 @@
 
                 </div>
 
+            </td>
+                        </tr>
+                        <tr id="id" class="rowColor">
+                            <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">
+                <p>
+                The identifier of the component that Faces inserts into the
+                component tree. If an identifier is
+                not explicitly specified by the page author, Faces will assign an
+                identifier based on the algorithm
+                that it uses for all components.
+                </p>
             </td>
                         </tr>
                         <tr id="rendered" class="altColor">

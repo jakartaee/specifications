@@ -25,15 +25,15 @@ function asd()
                     <p>
                         Render a JavaScript function that invokes <code>faces.ajax.request()</code> function.
                     </p>
-    
+
                     <h3>Encode Behavior</h3>
                     <p>
                         Render an HTML <code>script</code> element. If the value of the "name" attribute does not contain a
                         period <code>.</code> indicating a namespaced function name, then render JavaScript <code>var</code>
-                        keyword, followed by a space character. Render the value of the "name" attribute, followed by 
+                        keyword, followed by a space character. Render the value of the "name" attribute, followed by
                         JavaScript assignment operator. Render JavaScript function which invokes <code>faces.ajax.request()</code>
                         with data provided by <code>execute</code>, <code>render</code>, <code>onbegin</code>,
-                        <code>oncomplete</code>, <code>onsuccess</code> and <code>onerror</code> arguments, if any. 
+                        <code>oncomplete</code>, <code>onsuccess</code> and <code>onerror</code> arguments, if any.
                     </p>
                     <p>
                         If the component being rendered has any <code>UIParameter</code> children, each one of them must be
@@ -45,7 +45,7 @@ function asd()
                         encoded into <code>params</code> object of the <code>options</code> object of the <code>faces.ajax.request()</code>
                         function. This will override any property with the same key.
                     </p>
-    
+
                     <h3>Decode Behavior</h3>
                     <p>
                         Obtain the <code>Map</code> from the "requestParameterMap" property of the <code>ExternalContext</code>.
@@ -53,7 +53,7 @@ function asd()
                         create a <code>jakarta.faces.event.ActionEvent</code> around the component, and pass it to the <code>queueEvent()</code> method of the component,
                         which must be an instance of <code>UICommand</code>.
                         </p>
-</div>                        
+</div>
                 </P>
 <P>This renderer is not responsible for rendering its children.</P><HR />
 <a NAME="attributes"><!-- --></a>
@@ -102,7 +102,7 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
             that will participate in the "execute" portion of the Request Processing Lifecycle.
             If a literal is specified the identifiers must be space delimited.
             Any of the keywords "@this", "@form", "@all", "@none" may be specified in the identifier list.
-            If not specified, the default value of "@this" is assumed. 
+            If not specified, the default value of "@this" is assumed.
             For example, <code>@this clientIdOne clientIdTwo</code>.
         </td>
 <td>undefined<td>

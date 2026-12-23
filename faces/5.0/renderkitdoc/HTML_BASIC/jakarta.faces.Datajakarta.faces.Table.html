@@ -47,7 +47,9 @@ function asd()
        <code>colgroup</code> and <code>col</code> elements per the HTML
        Table specification.  Use of column grouping can improve
        accessibility.  This facet must be rendered before the table
-       header and footer.</p>
+       header and footer.  <span class="changed_added_5_0">No element
+       is rendered around this facet, so the pass through attributes of
+       its <code>&lt;f:facet&gt;</code> tag are not rendered.</span></p>
 
      </ul>
 
@@ -71,11 +73,11 @@ function asd()
       "header" facet render a "tr" element.  For each
       <code>UIColumn</code> that actually has a "header" facet, render
       it inside of a "th" element.  Columns that don't have a "header"
-      facet cause an empty "th" element to be rendered.  Output the 
+      facet cause an empty "th" element to be rendered.  Output the
       value of the "headerClass" attribute of the <code>UIColumn</code>
       component, if present, as the value of the "class" attribute on
       the "th".  If the "headerClass" attribute of the <code>UIColumn</code>
-      component is not present, output the value of the "headerClass" 
+      component is not present, output the value of the "headerClass"
       attribute of the <code>UIData</code> component, if present, as
       the value of the "class" attribute on the "th".  Output "col" as
       the value of the "scope" attribute on the "th" element.
@@ -97,7 +99,7 @@ function asd()
       element. </p>
 
       <p>If any of the child <code>UIColumn</code> components has a
-      "footer" facet render a "td" element.  For each 
+      "footer" facet render a "td" element.  For each
       <code>UIColumn</code> that actually has a "footer" facet, render
       it inside of a "td" element.  Columns that don't have a "footer"
       facet cause an empty "td" element to be rendered.  Output the
@@ -110,10 +112,10 @@ function asd()
 
       <p>If the <code>UIData</code> component has a "footer" facet,
       encode its contents inside of "tr" and "td" elements, respectively.
-      Output the value of the "footerClass" attribute of the 
-      <code>UIData</code> component, if present, as the value of the 
-      "class" attribute on the "td".  Output the number of child 
-      <code>UIColumn</code> components of the <code>UIData</code> 
+      Output the value of the "footerClass" attribute of the
+      <code>UIData</code> component, if present, as the value of the
+      "class" attribute on the "td".  Output the number of child
+      <code>UIColumn</code> components of the <code>UIData</code>
       component as the value of the "colspan" attribute on the "td". </p>
 
       <p>Close out the "tfoot" element.</p>
@@ -158,6 +160,13 @@ function asd()
       "tbody" element.</p>
 
       </ul>
+
+     <p class="changed_added_5_0">A <code>UIColumn</code> renders no
+     element of its own.  Pass the <code>UIColumn</code> to
+     <code>ResponseWriter.startElement()</code> for each "th" and "td"
+     element rendered for it, in the header, in the footer and in every
+     row of data, so that its <em>pass through attributes</em> are rendered on
+     each of these cells.</p>
 
      <p>When done rendering all the rows, set the "rowIndex" property of
      the <code>UIData</code> to -1, and close out the "table"

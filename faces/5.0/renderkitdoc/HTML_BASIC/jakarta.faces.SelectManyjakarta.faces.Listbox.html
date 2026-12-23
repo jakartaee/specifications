@@ -39,7 +39,7 @@ function asd()
       JSP or Facelet pages.</p>
 
       </div>
-      
+
 
       <ul>
 
@@ -140,7 +140,27 @@ function asd()
       element or the "optgroup" element, the implementation must pass
       the <code>UISelectItem</code> or <code>UISelectItems</code>
       corresponding to the <code>SelectItem</code> bean to the call to
-      <code>ResponseWriter.startElement()</code></span>.  Follow the
+      <code>ResponseWriter.startElement()</code></span>.  <span
+      class="changed_added_5_0">Pass the component which produced the
+      <code>SelectItemGroup</code> for its "optgroup" element, also when
+      it is a <code>UISelectItemGroups</code>.  The "optgroup" element is
+      the outer-most element of the group, so its <em>pass through
+      attributes</em> are not repeated on the "option" elements in it.
+      For an "option" element in the group, the following applies
+      instead.  When a <code>UISelectItem</code> or <code>UISelectItems</code>
+      produced the <code>SelectItemGroup</code>, pass <code>null</code>
+      for each "option" element in it.  When a
+      <code>UISelectItemGroups</code> produced it, pass the nested
+      <code>UISelectItem</code> or <code>UISelectItems</code> which
+      produced the <code>SelectItem</code> of each "option" element in
+      it.  While the <em>pass through attributes</em> of a
+      <code>UISelectItems</code> or <code>UISelectItemGroups</code> are
+      evaluated, its <code>var</code> refers to the member of its
+      <code>value</code> which produced the current element.  While those
+      of an "option" element in a group of a
+      <code>UISelectItemGroups</code> are evaluated, the <code>var</code>
+      of the <code>UISelectItemGroups</code> keeps referring to the member
+      which produced the group.</span>  Follow the
       conversion rules in the spec to obtain a renderable
       <code>String</code> from the "value" property of the current
       element, render that as the value of the "value" atribute.  Now it
@@ -256,7 +276,7 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
           Flag indicating that this element must never receive focus or
           be included in a subsequent submit.  A value of false causes
           no attribute to be rendered, while a value of true causes the
-          attribute to be rendered as disabled="disabled".            
+          attribute to be rendered as disabled="disabled".
                 </td>
 <td>undefined<td>
 </tr>

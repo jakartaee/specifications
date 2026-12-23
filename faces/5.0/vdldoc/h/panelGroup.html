@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>panelGroup (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>panelGroup (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -67,20 +67,16 @@
                                 <div class="block">
             Intended for use in situations when only one
             UIComponent child can be nested, such as in the case of facets.
-            If the "style" or "styleClass" attributes are present, and the
-            "layout"
-            attribute is present with a value of "block", render a "div"
-            element,
-            outputting the value of the "style" attribute as the value of the
-            "style" attribute and the value of the "styleClass" attribute as the
-            value of the "class" attribute. Otherwise, if the "layout" attribute
-            is not present, or the "layout" attribute contains a value other
-            than
-            "block", render a "span" element, outputting the value of the
-            "style" attribute as the value of the "style" attribute, and the
-            value
-            of the "styleClass" attribute as the value of the "class"
-            attribute.
+            <span class="changed_modified_5_0">A wrapper element is rendered only when the component has a renderable
+            client id, or when any renderable attribute is present ("style",
+            "styleClass", any passthrough attribute, or an attached client
+            behavior); otherwise no wrapper element is rendered and only the
+            children are rendered. When a wrapper element is rendered, a "layout"
+            value of "block" produces a "div" element and any other value (or an
+            absent "layout") produces a "span" element, outputting the value of
+            the "style" attribute as the value of the "style" attribute and the
+            value of the "styleClass" attribute as the value of the "class"
+            attribute.</span>
         </div>
                             </dd>
                         </dl>
@@ -149,9 +145,13 @@
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">
                 The type of layout markup to use when rendering this group.
-                If the value is "block" the renderer must produce an HTML
-                "div" element. Otherwise HTML "span" element must
-                be produced.
+                <span class="changed_modified_5_0">When a wrapper element is rendered, a value of "block" produces
+                an HTML "div" element and any other value produces an HTML "span"
+                element. A wrapper element is only rendered when the component has
+                a renderable client id or any renderable attribute ("style",
+                "styleClass", any passthrough attribute, or an attached client
+                behavior); when there is nothing renderable to carry, no wrapper
+                element is rendered.</span>
             </td>
                         </tr>
                         <tr id="onclick" class="altColor">

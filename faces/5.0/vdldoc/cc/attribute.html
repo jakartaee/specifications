@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>attribute (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>attribute (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -87,15 +87,15 @@ page</a> for a usage example.</p>
             attributes to be set.  The following properties must not be
             exposed using this element.</p>
 
-  	<ul>
-  	  <li>binding</li>
-  	  <li>id</li>
-  	  <li>inView</li>
-  	  <li>parent</li>
-  	  <li>rendered</li>
-  	  <li>rendererType</li>
-  	  <li>transient</li>
- 	</ul>
+      <ul>
+        <li>binding</li>
+        <li>id</li>
+        <li>inView</li>
+        <li>parent</li>
+        <li>rendered</li>
+        <li>rendererType</li>
+        <li>transient</li>
+     </ul>
 
 </div>
         </div>
@@ -187,44 +187,44 @@ whose method signature is described by the value of this attribute.  The
 signature must be described using fully qualified class names wherever a
 type is required.  This attribute is mutually exclusive with the "type"
 attribute.  If both attributes are present, the "method-signature"
-attribute is ignored.</p> 
+attribute is ignored.</p>
 
-	    <p>Provides the signature of the Java method.  The syntax of
-	    the method-signature element is as follows (taken from
-	    function-signature in web-jsptaglibrary_2_1.xsd):</p>
+        <p>Provides the signature of the Java method.  The syntax of
+        the method-signature element is as follows (taken from
+        function-signature in web-jsptaglibrary_2_1.xsd):</p>
 
-		<p>MethodSignature ::= ReturnType S MethodName S?
-				      '(' S? Parameters? S? ')'</p>
+        <p>MethodSignature ::= ReturnType S MethodName S?
+                      '(' S? Parameters? S? ')'</p>
 
                 <p>ReturnType        ::= Type</p>
 
-		<p>MethodName        ::= Identifier</p>
+        <p>MethodName        ::= Identifier</p>
 
-		<p>Parameters        ::=   Parameter
-				      | ( Parameter S? ',' S? Parameters )</p>
+        <p>Parameters        ::=   Parameter
+                      | ( Parameter S? ',' S? Parameters )</p>
 
                 <p>Parameter         ::= Type</p>
 
-		<p>Where:</p>
+        <p>Where:</p>
 
 <ul>
 
- 		    <li><p>Type is a basic type or a fully qualified
-		      Java class name (including package name),
-		      as per the 'Type' production in the Java
-		      Language Specification, Second Edition,
-		      Chapter 18.</p></li>
+             <li><p>Type is a basic type or a fully qualified
+              Java class name (including package name),
+              as per the 'Type' production in the Java
+              Language Specification, Second Edition,
+              Chapter 18.</p></li>
 
                     <li><p>Identifier is a Java identifier, as per
-		      the 'Identifier' production in the Java
-		      Language Specification, Second
-		      Edition, Chapter 18.</p></li>
+              the 'Identifier' production in the Java
+              Language Specification, Second
+              Edition, Chapter 18.</p></li>
 
 </ul>
 
-	    <p>Example:</p>
+        <p>Example:</p>
 
-	    <p><code>java.lang.String nickName( java.lang.String, int )</code></p>
+        <p><code>java.lang.String nickName( java.lang.String, int )</code></p>
 </div>
 
             </td>
@@ -275,7 +275,12 @@ its value is derived as described in
                 
 <div class="changed_added_2_0">
 <p>True if the page author must supply a value
-                for this attribute.  The default value is false.</p></div>
+                for this attribute.  The default value is false.</p>
+
+<p class="changed_added_5_0">If true and the page author does not supply
+                a value, the implementation must throw a TagException
+                identifying the composite component and the missing
+                attribute.</p></div>
 
             </td>
                         </tr>
@@ -318,7 +323,7 @@ to declare two composite component attributes to allow these buttons to
 be customized, for example, "submitAction" and "cancelAction".  For both
 of these buttons, the method expression should be retargeted to the
 inner button's "action" attribute.  This scenario would be expressed as
-follows.</p> 
+follows.</p>
 
 <code>
 &lt;cc:interface&gt;<br />
@@ -377,7 +382,7 @@ correspond to the id of an inner component.</p>
                 whose expected type is given by the value of this attribute. If
                 not
                 specified, and no "method-signature" attribute is present,
-                <span class="changed_modified_5_0">the type must be determined by calling 
+                <span class="changed_modified_5_0">the type must be determined by calling
                 <code>getType()</code> on the Composite Component Attributes ELResolver.</span> This
                 attribute is mutually
                 exclusive with the "method-signature" attribute. If both attributes are

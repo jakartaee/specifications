@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "typedoc": "^0.28.17"
+    "typedoc": "^0.28.20"
   },
   "name": "tsdoc",
   "version": "1.0.0",
@@ -8,18 +8,18 @@
   "main": "index.js",
   "dependencies": {
     "argparse": "^2.0.1",
-    "balanced-match": "^1.0.2",
-    "brace-expansion": "^2.0.2",
+    "balanced-match": "^4.0.4",
+    "brace-expansion": "^5.1.6",
     "entities": "^4.5.0",
-    "linkify-it": "^5.0.0",
+    "linkify-it": "^5.0.4",
     "lunr": "^2.3.9",
-    "markdown-it": "^14.1.1",
-    "mdurl": "^2.0.0",
-    "minimatch": "^9.0.9",
+    "markdown-it": "^14.3.4",
+    "mdurl": "^2.1.0",
+    "minimatch": "^10.2.6",
     "punycode.js": "^2.3.1",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "uc.micro": "^2.1.0",
-    "yaml": "^2.8.3"
+    "yaml": "^2.9.1"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
