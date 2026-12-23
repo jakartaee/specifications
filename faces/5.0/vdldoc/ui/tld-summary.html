@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>ui (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>ui (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
     </head>
@@ -376,7 +376,7 @@
 
   <p><span class="changed_modified_2_0_rev_a
   changed_added_2_0 changed_modified_2_2">This</span> <span
-  class="changed_added_2_0">tag is the same as 
+  class="changed_added_2_0">tag is the same as
   <code>ui:composition</code>, except for two things: Faces creates a
   component and adds it directly to the tree, and there's no associated
   template.</span>
@@ -405,7 +405,7 @@ or a browser, without including extraneous elements such as
 <code>head</code> and <code>body</code>.
 
   </p>
-	<div class="syntax"><div class="html4strict" style="font-family: monospace;"><ol><li class="li1"><div class="de1"><span class="sc0">&lt;!DOCTYPE html&gt;</span></div></li>
+    <div class="syntax"><div class="html4strict" style="font-family: monospace;"><ol><li class="li1"><div class="de1"><span class="sc0">&lt;!DOCTYPE html&gt;</span></div></li>
 <li class="li2"><div class="de2"><span class="sc3"><span class="re1">&lt;html</span> xmlns:<span class="re0">ui</span>=<span class="st0">&quot;jakarta.faces.facelets&quot;</span><span class="re2">&gt;</span></span></div></li>
 <li class="li1"><div class="de1">&nbsp; <span class="sc3"><span class="re1">&lt;body<span class="re2">&gt;</span></span></span></div></li>
 <li class="li2"><div class="de2">&nbsp;</div></li>
@@ -430,7 +430,7 @@ or a browser, without including extraneous elements such as
 <li class="li1"><div class="de1"><span class="sc3"><span class="re1">&lt;/html<span class="re2">&gt;</span></span></span> </div></li></ol></div></div>
 
 </div>
-      
+
 
         </td>
                         </tr>
@@ -469,7 +469,7 @@ or a browser, without including extraneous elements such as
             debug output is enabled for multiple views based on a single bean
             property.
             </p>
-            
+
             <p class="changed_added_2_3">
               Note ui:debug only works when the ProjectStage is set to Development.
             </p>
@@ -488,9 +488,9 @@ is identical to the <code>composition</code> tag, except that
 disregard all content outside of the tag. The <code>decorate</code> is
 useful when you want to decorate some content in a page, for example,
 you might want to decorate a list of items, like this:
-	
+
 <div class="syntax"><div class="html4strict" style="font-family: monospace;"><ol><li class="li1"><div class="de1">
-	
+
 <span class="sc2">&lt;ui:decorate template=<span class="st0">&quot;/layout.xhtml&quot;</span> xmlns:<span class="re0">ui</span>=<span class="st0">&quot;jakarta.faces.facelets&quot;</span><span class="kw2">&gt;</span></span></div></li>
 <li class="li2"><div class="de2">&nbsp; <span class="sc2">&lt;ui:define <span class="kw3">name</span>=<span class="st0">&quot;listHeading&quot;</span><span class="kw2">&gt;</span></span></div></li>
 
@@ -599,6 +599,10 @@ be used to decorate pieces of a page.
             tags in either <code>ui:include</code>,
             <code>ui:composition</code>, or <code>ui:decorate</code>
             to pass the parameters.
+            <p class="changed_added_5_0">Written anywhere other than the three elements above, this tag binds the
+            name in whatever scope is in effect where it appears, and is bounded by that scope. It cannot pass
+            parameters into a tag file or a composite component, whose parameters are the attributes supplied
+            where the tag is used; use those instead.</p>
             </div>
 
         </td>
@@ -617,11 +621,25 @@ be used to decorate pieces of a page.
                             <td class="colOne"><b><a href="repeat.html">repeat</a></b></td><td class="colLast">
 
         <div class="changed_added_2_0">
-	
+
         <p><span class="changed_modified_2_2
         changed_modified_2_3 changed_modified_4_0">Use</span> this tag as an alternative to
         <code>h:dataTable</code> or <code>c:forEach</code></p> </div>
-        
+
+        <div class="changed_added_5_0">
+
+        <p>Whenever the current row changes, the per-row state of the descendant
+        <code>EditableValueHolder</code> components must be saved for the row being left and restored for the
+        row being entered, in the same manner as is required of
+        <code>UIData.setRowIndex()</code>, and regardless of the value of the
+        <code>rowStatePreserved</code> attribute. The state to be saved and restored consists of the
+        <code>localValue</code>, <code>localValueSet</code>, <code>valid</code> and
+        <code>submittedValue</code> properties.</p>
+
+        <p>This requirement concerns the state of the descendant components only. The state of the repeat
+        component itself, such as the <code>begin</code>, <code>end</code> and <code>var</code> attributes and
+        the current row index, is a separate concern which this requirement does not cover.</p> </div>
+
         </td>
                         </tr>
                     </tbody>

@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>inputFile (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>inputFile (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -71,13 +71,13 @@
             Portlet implementations must override this implementation with a
             semantically equivalent one that functions under the constraints
             of the Portlet specification.</p>
-            
+
             <div class="changed_added_2_2">
-            
+
             <p><a name="decode">Decode Behavior</a></p>
-            
+
             <ul>
-            
+
             <p>Obtain the <code>Map</code> from the "requestParameterMap"
             property of the <code>ExternalContext</code>.  If the
             <code>Map</code> contains an entry for the "clientId" of the
@@ -96,7 +96,7 @@
             <code>setSubmittedValue()</code> method of the component.  If an
             exception is thrown during the iteration, log the exception and
             continue.</p>
-            
+
             <p>The standard implementation must override the
             <code>getConvertedValue()</code> so that it <span class="changed_modified_4_0">filters out from the
             <code>submittedValue</code> any parts which return
@@ -106,18 +106,18 @@
             <p>Any exception thrown when interacting with the underlying
             multi-part API must be wrapped in a <code>FacesException</code>
             and allowed to reach the <code>ExceptionHandler</code>.</p>
-            
+
             </ul>
-            
+
             <p>Encode Behavior</p>
-            
+
             <ul>
-            
+
             <p> Render the clientId of the component as the value of the
             "name" attribute.  Do not render the "value" attribute.  If the
             "styleClass" attribute is specified, render its value as the value
             of the "class" attribute.  </p>
-            
+
             <p>If <code>ProjectStage</code> is not
             <code>ProjectStage.Production</code>, verify that the enclosing
             form has an <code>enctype</code> attribute whose value is
@@ -128,9 +128,9 @@
             <code>multipart/form-data</code>.  If <code>ProjectStage</code>
             <strong>is</strong> <code>ProjectStage.Production</code>, do not
             do this verification.</p>
-            
+
             </ul>
-            
+
             </div>
         </div>
                             </dd>
@@ -459,7 +459,7 @@
                 space-separated tokens representing the various WAI-ARIA roles
                 that the element belongs to.
                 </p>
-                
+
                 <p class="changed_added_2_2">It is the page author's
                 responsibility to ensure that the user agent is capable of
                 correctly interpreting the value of this attribute.</p>
@@ -531,7 +531,7 @@
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">
                 <p>
-                
+
                 MethodExpression representing a value change listener method
                 that will be notified when a new value has been set for this
                 input component.  The expression must evaluate to a public
@@ -541,8 +541,8 @@
                 of void.  In the latter case, the method has no way of easily
                 knowing what the new value is, but this can be useful in cases
                 where a notification is needed that "this value
-                changed".</span>
-                
+                changed".</span> <span class="changed_added_5_0">When both methods exist, the method that takes the <code>ValueChangeEvent</code> is invoked.</span>
+
                 </p>
             </td>
                         </tr>

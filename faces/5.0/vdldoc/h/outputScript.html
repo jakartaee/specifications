@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>outputScript (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>outputScript (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -66,11 +66,11 @@
                             <dd>
                                 <div class="block">
             <div class="changed_added_2_0">
-            
+
             <p>Render the markup for a <code>&lt;script&gt;</code> element that
             renders the script <code>Resource</code> specified by the optional
             <code>name</code> attribute and <code>library</code> attributes.</p>
-            
+
             <p>The implementation of this renderer must have a <a target="_"
             href="../../javadocs/jakarta/faces/event/ListenerFor.html"><code>@ListenerFor</code></a>
             annotation attached to it, at the class level, declaring <a target="_"
@@ -86,63 +86,63 @@
             and only if such a key is present, the implementation of
             <code>processEvent()</code> must pass the component to <a target="_"
             href="../../javadocs/jakarta/faces/component/UIViewRoot.html#addComponentResource(jakarta.faces.context.FacesContext,%20jakarta.faces.component.UIComponent)"><code>UIViewRoot.addComponentResource()</code></a>.</p>
-            
+
             <p>Decode Behavior</p>
-            
+
             <ul>
-            
+
             <p>No action is required during decode for this renderer.</p>
-            
+
             </ul>
-            
+
             <p>Encode Behavior</p>
-            
+
             <ul>
-            
+
             <p><a name="ResourceCommonGetResource">Common Algorithm for Obtaining A Resource to Render</a></p>
-            
+
             <ul>
-            
+
             <p>This algorithm is used by all resource renderers to obtain
             a <code>Resource</code> instance which is then rendered in a
             specific way depending on what kind of renderer is doing the
             encoding.</p>
-            
+
             <ul>
-            
+
             <li><p>Look in the component attribute <code>Map</code> for a
             value under the key <em>name</em>.</p></li>
-            
+
             <li><p>Look in the component attribute <code>Map</code> for a
             value under the key <em>library</em>.  This attribute is
             optional, therefore, <em>library</em> may be
             <code>null</code>.</p></li>
-            
+
             <li><p>Create the resource by calling
             <code>Application.getResourceHandler.createResource(<em>name</em>,
             <em>library</em>);</code>.</p></li>
-            
+
             </p></li>
-            
+
             </ul>
-            
+
             </ul>
-            
+
             <p><a name="ResourceCommonEncode">Common Encode Behavior</a></p>
-            
+
             <ul>
-            
+
             <p>This algorithm is used by all resource renderers to render the
             resource.</p>
-            
+
             <p><code>encodeBegin()</code> must take no action.</p>
-            
+
             <p>Because this renderer returns <code>true</code> from
             <code>getRendersChildren()</code>, the <code>encodeChildren()
             method must take the following action.</code></p>
-            
+
             <ul>
-            
+
             <li><p>If there is no <em>name</em> attribute, and the
             argument <code>component</code> has no children, and
             <code>ProjectStage</code> is not
@@ -153,55 +153,55 @@
             should take action to correct this problem.  In this case,
             <code>encodeChildren()</code> must take no further
             action.</p></li>
-            
+
             <li><p>If there is no <em>name</em> attribute and the argument
             <code>component</code> <b>does</b> have children, the renderer
             must ensure that those children are encoded as usual.</p></li>
-            
+
             <li><p>If there <b>is</b> a <em>name</em> attribute and the
             argument <code>component</code> <b>does</b> have children, the
             renderer must log a descriptive localized message stating that
             the child content will be ignored.  The resource referenced by
             the <em>name</em> attribute will be rendered in
             <code>encodeEnd()</code>.</p></li>
-            
+
             <li><p>If there <b>is</b> a <em>name attribute</em> and the
             argument <code>component</code> <b>does not</b> have children,
             <code>encodeChildren()</code> must take no action.</p></li>
-            
+
             </ul>
-            
+
             <p><code>encodeEnd()</code> must take specific action based on
             the specific kind of resource being rendered.</p>
-            
+
             </ul>
-            
+
             <p>Use the algorithm <em>Common Encode Behavior</em> for
             <code>encodeBegin()</code>, <code>encodeChildren()</code> and
             <code>getRendersChildren()</code>.</p>
-            
+
             <p>For <code>encodeEnd()</code>, use the algorithm <em>Common
             Algorithm for Obtaining A Resource to Render</em> above to
             obtain a reference to the <code>Resource</code> to be
             encoded.</p>
-            
+
             <p>If this is NOT the first time this <code>Resource</code> has
             been referenced on this request take no action and return.</p>
-            
+
             <p>Render a script element.  Use the result from calling
             <code>resource.getRequestPath()</code> as the value of the "src"
             attribue. Use the result from calling
             <code>resource.getContentType()</code> as the value of the "type"
             attribute<span class="changed_modified_4_0">, unless the value equals <code>text/javascript</code> and the current doctype is a HTML5 doctype</span>.</p>
-            
+
             </p>
-            
-            
-            
+
+
+
             </ul>
-            
-            
-            
+
+
+
             </div>
         </div>
                             </dd>
@@ -332,6 +332,11 @@
                   This attribute is required if the script is NOT inline.
                  </p>
                 </div>
+                <p class="changed_added_5_0">
+                 The <em>resourceName</em> may carry a query string, introduced by a '?' character. It is not part of
+                 the resource identifier and is appended to the generated resource URL.
+                </p>
+                
             </td>
                         </tr>
                         <tr id="

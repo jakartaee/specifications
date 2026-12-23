@@ -83,7 +83,7 @@ function asd()
                         </ul>
                     </li>
                     <li>Render the input value from <code>SelectItem.getValue()</code>.</li>
-                    <li>Coerce the select item value to the type of the parent <code>UISelectOne</code> value using the Expression Language coercion rules before comparing the values. 
+                    <li>Coerce the select item value to the type of the parent <code>UISelectOne</code> value using the Expression Language coercion rules before comparing the values.
                         If the select item value is equal to the value of the parent <code>UISelectOne</code>, render an appropriate HTML boolean value indicating "checked" for the enclosing "input".</li>
                     <li>If the current <code>SelectItem.isDisabled()</code> returns true, render "disabled" as the value of the "disabled" attribute.</li>
                     <li>Close out the "input" element.</li>
@@ -99,6 +99,17 @@ function asd()
                 </ul>
             </li>
             <li>See the "<a href="jakarta.faces.SelectManyjakarta.faces.Listbox.html">Rendering the option elements</a>" specification for <code>ListboxRenderer</code> for more detail on how to render the "option" elements in this renderer.</li>
+            <li class="changed_added_5_0">This renderer renders an "input" element where that specification renders an "option" element, and the nested root element of a <code>SelectItemGroup</code> where that specification renders an "optgroup" element.
+                <ul>
+                    <li>Pass the component to <code>ResponseWriter.startElement()</code> for its root element only, so that its <em>pass through attributes</em> are rendered there and not on the elements inside it.</li>
+                    <li>Pass <code>null</code> for the rows, the cells, the list items and the "label" elements.</li>
+                    <li>Pass the <code>UISelectItem</code>, <code>UISelectItems</code> or <code>null</code> for each "input" element as that specification requires for the "option" element.</li>
+                    <li>Pass the component which produced the group, <code>UISelectItemGroups</code> included, for each nested root element as that specification requires for the "optgroup" element.</li>
+                    <li>If the "group" attribute is specified, no root element is rendered, so the "input" element is the outer-most element of the component as well.
+                        Render on it the <em>pass through attributes</em> of the component and those of the <code>UISelectItem</code> or <code>UISelectItems</code> which produced its <code>SelectItem</code>.
+                        Those of the <code>UISelectItem</code> or <code>UISelectItems</code> take precedence for the same name.</li>
+                </ul>
+            </li>
         </ul>
 
             </P>
@@ -176,7 +187,7 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
           Flag indicating that this element must never receive focus or
           be included in a subsequent submit.  A value of false causes
           no attribute to be rendered, while a value of true causes the
-          attribute to be rendered as disabled="disabled".            
+          attribute to be rendered as disabled="disabled".
                 </td>
 <td>undefined<td>
 </tr>

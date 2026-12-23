@@ -20,13 +20,13 @@ function asd()
 </H2>
 <HR />
 <P>Renders an HTML "table" element, conforming to the
-      rules in the HTML 401 specification.  Render the "caption" facet, 
-      if present, inside a "caption" element immediately below the "table" element.  
-      If the "captionClass" attribute is specified, render its value as the value 
+      rules in the HTML 401 specification.  Render the "caption" facet,
+      if present, inside a "caption" element immediately below the "table" element.
+      If the "captionClass" attribute is specified, render its value as the value
       of the "class" attribute on the "caption" element.  If the "captionStyle" attribute
       is specified, render its value as the value of the "style" attribute
-      on the "caption" element.  If the "styleClass" attribute is specified, render 
-      its value as the value of the "class" attribute.  Render the ignored-by-renderer 
+      on the "caption" element.  If the "styleClass" attribute is specified, render
+      its value as the value of the "class" attribute.  Render the ignored-by-renderer
       attributes in the table below.  Render the "header" facet, if present, inside of
       "thead", "tr", and "th" elements, nested in that order.  If the
       "headerClass" attribute is specifed, render its value as the value
@@ -41,11 +41,11 @@ function asd()
       the "columns" attribute, creating a new row each time a "columns"
       worth of children have been rendered.  For the start of each row,
       render a "tr" element.  Output the value of the "rowClasses" per
-      the attribute description below.  For each child, output a "td" 
+      the attribute description below.  For each child, output a "td"
       element, attaching the value of the "columnClasses" attribute per
       the attribute description below.  Recursively encode each child.
-      Close out the "td" element.  When done with the row, close out the 
-      "tr" element.  If a child has "rendered==false" it is not rendered, 
+      Close out the "td" element.  When done with the row, close out the
+      "tr" element.  If a child has "rendered==false" it is not rendered,
       and the column counter must not be incremented.</P>
 <P>This renderer is responsible for rendering its children.</P><HR />
 <a NAME="attributes"><!-- --></a>

@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>ajax (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>ajax (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -82,20 +82,20 @@
         <code>UIComponent.findComponent()</code>.  For example, consider
         the following Facelets code.</p>
 
-<div class="xml" style="font-family:monospace;"><ol><li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:form</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;form_1&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:panelGrid</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;panel_1&quot;</span> <span style="color: #000000;">rows</span>=<span style="color: #000000;">&quot;2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #808080; font-style: italic;">&lt;!-- content irrelevant --&gt;</span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:panelGrid<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:form<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp;</div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:form</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;form_2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:commandButton</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;button&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;f:ajax</span> <span style="color: #000000;">render</span>=<span style="color: #000000;">&quot;:form1:panel_1 panel_2&quot;</span> <span style="color: #000000; font-weight: bold;">/&gt;</span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:commandButton<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:panelGrid</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;panel_2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #808080; font-style: italic;">&lt;!-- content irrelevant --&gt;</span></div></li> 
-<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:panelGrid<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li> 
-<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:form<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li> 
+<div class="xml" style="font-family:monospace;"><ol><li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:form</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;form_1&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:panelGrid</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;panel_1&quot;</span> <span style="color: #000000;">rows</span>=<span style="color: #000000;">&quot;2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #808080; font-style: italic;">&lt;!-- content irrelevant --&gt;</span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:panelGrid<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:form<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp;</div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:form</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;form_2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:commandButton</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;button&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;f:ajax</span> <span style="color: #000000;">render</span>=<span style="color: #000000;">&quot;:form1:panel_1 panel_2&quot;</span> <span style="color: #000000; font-weight: bold;">/&gt;</span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:commandButton<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;h:panelGrid</span> <span style="color: #000000;">id</span>=<span style="color: #000000;">&quot;panel_2&quot;</span><span style="color: #000000; font-weight: bold;">&gt;</span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; &nbsp; <span style="color: #808080; font-style: italic;">&lt;!-- content irrelevant --&gt;</span></div></li>
+<li style="background: #fcfcfc;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;">&nbsp; <span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:panelGrid<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li>
+<li style="background: #f0f0f0;"><div style="font: normal normal 1em/1.2em monospace; margin:0; padding:0; background:none; vertical-align:top;"><span style="color: #000000;"><span style="color: #000000; font-weight: bold;">&lt;/h:form<span style="color: #000000; font-weight: bold;">&gt;</span></span></span></div></li>
 </ol></div>
 
         <p class="changed_added_2_0">When the button is pressed,
@@ -123,7 +123,7 @@
                             <td class="colFirst"><a href="#clearModel"><code>clearModel</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
-                    </td><td class="colLast"> 
+                    </td><td class="colLast">
             <p class="changed_added_5_0">
                 Clear the model values as well when <code>resetValues</code> is <code>true</code>.
                 The implementation must cause <code>EditableValueHolder.setValue()</code> to be invoked with value of <code>null</code>, followed by <code>UIInput.updateModel()</code>.
@@ -141,7 +141,7 @@
       requests are discarded. If this option is not specified, or if the
       value of <em>delay</em> is the literal string <code>'none'</code>
       without the quotes, no delay is used. </p>
-          
+
           </td>
                         </tr>
                         <tr id="disabled" class="rowColor">
@@ -164,12 +164,12 @@
                     </td><td class="colLast">
 
              <p class="changed_added_2_0">A String <span class="changed_modified_2_2">or
-             ValueExpression (that evalulates to a String)</span> identifying the type of event 
-             the Ajax action will apply to. If specified, it must be one of the 
-             events supported by the component the Ajax behavior is being applied to <span class="changed_added_5_0">as per <code>ClientBehaviorHolder#getEventNames()</code></span>. 
+             ValueExpression (that evalulates to a String)</span> identifying the type of event
+             the Ajax action will apply to. If specified, it must be one of the
+             events supported by the component the Ajax behavior is being applied to <span class="changed_added_5_0">as per <code>ClientBehaviorHolder#getEventNames()</code></span>.
              For HTML components this would be the set of supported DOM events for the
              component, plus "action" for Faces ActionSource components and "valueChange"
-             for Faces EditableValueHolder components.  If not specified, the default 
+             for Faces EditableValueHolder components.  If not specified, the default
              event is determined for the component <span class="changed_added_5_0">via <code>ClientBehaviorHolder#getDefaultEventName()</code></span>. The DOM event name is the actual DOM
              event name (for example: "click") as opposed to (for example: "onclick").</p>
 
@@ -181,7 +181,7 @@
                                 <br>
                                 (<i>must evaluate to </i><code>java.util.Collection</code>)
                     </td><td class="colLast">
-          
+
          <p class="changed_added_2_0"><span
          class="changed_modified_2_0_rev_a">Evaluates</span> to
          Collection&lt;String&gt;. This is a space separated list of
@@ -227,6 +227,24 @@
                 a method
                 that will be called when an AjaxBehaviorEvent has been
                 broadcast for the listener.</p>
+
+                <p class="changed_added_5_0">The expression must evaluate
+                to a public method that takes an
+                <code>AjaxBehaviorEvent</code> parameter, with a return
+                type of void, or to a public method that takes no
+                arguments with a return type of void. The method that
+                takes the <code>AjaxBehaviorEvent</code> is invoked
+                first. Only when that throws
+                <code>MethodNotFoundException</code>, the method that
+                takes no arguments is invoked. So when both methods exist,
+                the method that takes the <code>AjaxBehaviorEvent</code>
+                is invoked. When the expression refers to an attribute of
+                a composite component whose
+                <code>&lt;cc:attribute&gt;</code> declares a
+                <code>method-signature</code>, the method is invoked with
+                the arguments of that signature, so with the
+                <code>AjaxBehaviorEvent</code> when the signature takes
+                one.</p>
             </td>
                         </tr>
                         <tr id="onerror" class="altColor">
@@ -253,7 +271,7 @@
                                 <br>
                                 (<i>must evaluate to </i><code>java.util.Collection</code>)
                     </td><td class="colLast">
-          
+
          <p class="changed_added_2_0"><span
          class="changed_modified_2_0_rev_a">Evaluates</span> to
          Collection&lt;String&gt;. The <span
@@ -267,7 +285,7 @@
          class="changed_modified_2_0_rev_a">If not specified, the
          default value of "@none" is assumed.  For example, <code>@this
          clientIdOne clientIdTwo</code>.</span></p>
-         
+
         <p class="changed_modified_4_0">When nested within a composite component,
         and the value contains or implies the keyword <code>@this</code>,
         then the keyword must be remapped to the client ID of the associated <code>&lt;composite:implementation&gt;</code>,
@@ -280,7 +298,7 @@
                             <td class="colFirst"><a href="#resetValues"><code>resetValues</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
-                    </td><td class="colLast"> 
+                    </td><td class="colLast">
 
             <p class="changed_added_2_2">Reset specific input values.
             Interpret the value of the <code>render</code> attribute as
@@ -291,7 +309,7 @@
             in which this tag is nested that calls
             <code>UIViewRoot.resetValues()</code> passing the value of
             the <code>render</code> attribute as the argument.</p>
-          
+
           </td>
                         </tr>
                     </tbody>

@@ -53,7 +53,7 @@ changed_modified_2_1 changed_modified_2_2">Render</span> the markup for a
 a query string, take care to handle it correctly.  Pass the
 request path to a call to <code>encodeResourceURL()</code> on
 the <code>ExternalContext</code>. Use the result as the value
-of the "src" attribute.</span> Use the result from calling
+of the "href" attribute.</span> Use the result from calling
 <code>resource.getContentType()</code> as the value of the "type"
 attribute. <span class="changed_added_5_0">If the
 DOCTYPE is HTML5 and the "type" attribute equals "type/css",
@@ -76,7 +76,7 @@ from the argument event pass it to <a target="_"
 href="../../javadocs/jakarta/faces/component/UIViewRoot.html#addComponentResource(jakarta.faces.context.FacesContext,%20jakarta.faces.component.UIComponent,%20java.lang.String)"><code>UIViewRoot.addComponentResource()</code></a>, specifying
 the literal string "<code>head</code>" as the last argument.</p>
 
-<p>The stylsheet renderer must ensure that any stylesheets are included in the &lt;head&gt; of the document. 
+<p>The stylsheet renderer must ensure that any stylesheets are included in the &lt;head&gt; of the document.
 </p>
 
 </ul>
@@ -142,6 +142,10 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
                   This attribute is required if the stylesheet is NOT inline.
                  </p>
                 </div>
+                <p class="changed_added_5_0">
+                 The <em>resourceName</em> may carry a query string, introduced by a '?' character. It is not part of
+                 the resource identifier and is appended to the generated resource URL.
+                </p>
                 </td>
 <td>undefined<td>
 </tr>

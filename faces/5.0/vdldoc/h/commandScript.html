@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>commandScript (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>commandScript (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -74,10 +74,10 @@
                 <p>
                     Render an HTML <code>script</code> element. If the value of the "name" attribute does not contain a
                     period <code>.</code> indicating a namespaced function name, then render JavaScript <code>var</code>
-                    keyword, followed by a space character. Render the value of the "name" attribute, followed by 
+                    keyword, followed by a space character. Render the value of the "name" attribute, followed by
                     JavaScript assignment operator. Render JavaScript function which invokes <code>faces.ajax.request()</code>
                     with data provided by <code>execute</code>, <code>render</code>, <code>onbegin</code>,
-                    <code>oncomplete</code>, <code>onsuccess</code> and <code>onerror</code> arguments, if any. 
+                    <code>oncomplete</code>, <code>onsuccess</code> and <code>onerror</code> arguments, if any.
                 </p>
                 <p>
                     If the component being rendered has any <code>UIParameter</code> children, each one of them must be
@@ -165,7 +165,7 @@
                 or to a public method that takes no arguments with a return type of <code>void</code>.
                 In the latter case,
                 the method has no way of easily knowing where the event came from,
-                but this can be useful in cases where a notification is needed that "some action happened".
+                but this can be useful in cases where a notification is needed that "some action happened". <span class="changed_added_5_0">When both methods exist, the method that takes the <code>ActionEvent</code> is invoked.</span>
             </td>
                         </tr>
                         <tr id="autorun" class="rowColor">
@@ -194,7 +194,7 @@
                 that will participate in the "execute" portion of the Request Processing Lifecycle.
                 If a literal is specified the identifiers must be space delimited.
                 Any of the keywords "@this", "@form", "@all", "@none" may be specified in the identifier list.
-                If not specified, the default value of "@this" is assumed. 
+                If not specified, the default value of "@this" is assumed.
                 For example, <code>@this clientIdOne clientIdTwo</code>.
             </td>
                         </tr>

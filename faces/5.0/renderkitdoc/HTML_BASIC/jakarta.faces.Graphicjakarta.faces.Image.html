@@ -30,9 +30,9 @@ function asd()
 
   <ul>
 
-    <p>If the "name" attribute is present, execute algorithm 
-    <a href="jakarta.faces.Outputjakarta.faces.resource.Script.html#ResourceCommonGetResource">Common Algorithm for Obtaining A Resource to Render</a> 
-    to obtain a <code>Resource</code> instance.  
+    <p>If the "name" attribute is present, execute algorithm
+    <a href="jakarta.faces.Outputjakarta.faces.resource.Script.html#ResourceCommonGetResource">Common Algorithm for Obtaining A Resource to Render</a>
+    to obtain a <code>Resource</code> instance.
     Call <code>Resource.getRequestPath()</code> and output the result as the
     value of the "src" attribute on the rendered markup.</p>
 
@@ -124,7 +124,7 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
 <td>
         Flag indicating that this image is to be used as a server side
         image map.  Such an image must be enclosed within a hyperlink
-        ("a").  A value of false causes no attribute to be rendered, 
+        ("a").  A value of false causes no attribute to be rendered,
         while a value of true causes the attribute to be rendered as
         ismap="ismap".
                 </td>
@@ -169,8 +169,13 @@ by the renderer, and may or may not be checked for validity by the renderer.</p>
 </td>
 <td ALIGN="right" VALIGN="top">false</td>
 <td><code>java.lang.String</code></td>
-<td><div class="changed_added_2_0"><p>The 
-                <em>resourceName</em> for this resource.</p></div></td>
+<td><div class="changed_added_2_0"><p>The
+                <em>resourceName</em> for this resource.</p></div>
+                <p class="changed_added_5_0">
+                 The <em>resourceName</em> may carry a query string, introduced by a '?' character. It is not part of
+                 the resource identifier and is appended to the generated resource URL.
+                </p>
+                </td>
 <td>undefined<td>
 </tr>
 <tr BGCOLOR="white" CLASS="TableRowColor">

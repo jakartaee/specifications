@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>commandButton (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>commandButton (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -227,7 +227,7 @@
                 arguments with a return type of void. In the latter case, the
                 method has no way of easily knowing where the event came from,
                 but this can be useful in cases where a notification is needed
-                that "some action happened".</span>
+                that "some action happened".</span> <span class="changed_added_5_0">When both methods exist, the method that takes the <code>ActionEvent</code> is invoked.</span>
                 </p>
             </td>
                         </tr>
@@ -499,7 +499,7 @@
                 space-separated tokens representing the various WAI-ARIA roles
                 that the element belongs to.
                 </p>
-                
+
                 <p class="changed_added_2_2">It is the page author's
                 responsibility to ensure that the user agent is capable of
                 correctly interpreting the value of this attribute.</p>

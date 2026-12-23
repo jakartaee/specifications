@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>selectItemGroups (Jakarta Faces 5.0.0-M1 VDL Documentation)
+        <title>selectItemGroups (Jakarta Faces 5.0-M16 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../faces-api.css">
@@ -172,6 +172,8 @@
                         </code></td><td class="colOne"><code>java.lang.String</code></td><td class="colLast">
                 Expose the currently iterated member element from the <code>value</code> attribute under this request scoped key,
                 so that it may be referred to in EL for the value of other attributes of any nested component.
+                <span class="changed_added_5_0">It is exposed under this key again while the pass through attributes of this component are rendered on
+                the element of its group, and while those of any nested component are rendered on the elements of its items.</span>
             </td>
                         </tr>
                     </tbody>

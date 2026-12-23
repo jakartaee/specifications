@@ -48,34 +48,34 @@ function asd()
       passing that String to the <code>encodeActionURL()</code> method
       on the <code>ExternalContext</code>.  The value of the acceptcharset
       attribute must be rendered as the value of "accept-charset".
-      If the "styleClass" attribute is specified, render its value as the 
+      If the "styleClass" attribute is specified, render its value as the
       value of the "class" attribute.  Render a "name"
       attribute with a value the same as the "id" attribute as described
       in "<a href="renderkit-summary.html#general_encoding">General Notes on
       Encoding</a>" regarding the "id" attribute for UIInput
       components.  <p class="changed_added_2_0">Obtain the <code>UIViewRoot view identifier</code> and
       use it to obtain an <code>action URL</code> by calling <code>ViewHandler.getActionURL</code>.
-      Use the <code>action URL</code> to obtain an <code>encoded action URL</code> by calling 
-      <code>ExternalContext.encodeActionURL</code>.  Obtain an 
+      Use the <code>action URL</code> to obtain an <code>encoded action URL</code> by calling
+      <code>ExternalContext.encodeActionURL</code>.  Obtain an
       <code>encoded partial action URL</code> by calling
       <code>ExternalContext.encodePartialActionURL</code> using <code>action URL</code> as the argument.
       Compare the result from <code>ExternalContext.encodePartialActionURL</code> with the
-      value from <code>ExternalContext.encodeActionURL()</code>.  If they are different, 
+      value from <code>ExternalContext.encodeActionURL()</code>.  If they are different,
       render a hidden field with the name <code>jakarta.faces.encodedURL</code> and the value
       of this hidden field as the value from <code>ExternalContext.encodePartialActionURL</code>.</p>
       Call <code>ViewHandler.writeState()</code>
-      before the the close of the "form" element. 
-      Render all the necessary hidden fields 
-      for all commandLink instances in the page just before the close of the "form" element.  
+      before the the close of the "form" element.
+      Render all the necessary hidden fields
+      for all commandLink instances in the page just before the close of the "form" element.
       <div class="changed_modified_2_0">
-      Just before rendering the closing <code>&lt;/form&gt;</code> element tag, render 
+      Just before rendering the closing <code>&lt;/form&gt;</code> element tag, render
       any resources that have been targeted for this form:
       <ul>
       <li>Obtain a <code>UIViewRoot</code> instance.</li>
       <li>Obtain a <code>List</code> of component resources targeted for
       this form with a call to <code>UIViewRoot.getComponentResources()</code>
       with the <code>String "form"</code> as the argument.</li>
-      <li>Iterate over the returned <code>List</code> of <code>UIComponent</code> instances         
+      <li>Iterate over the returned <code>List</code> of <code>UIComponent</code> instances
       and call <code>encodeAll</code> on each <code>UIComponent</code> instance.
       </ul>
       </div>
